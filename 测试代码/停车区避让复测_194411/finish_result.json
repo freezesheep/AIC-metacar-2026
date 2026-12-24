@@ -1,0 +1,11 @@
+{
+ "request_s": 98.001236,
+ "preview_eligible_s": 99.66790266666668,
+ "gear_P_s": 111.801236,
+ "grid_distance_m": 5.825464099922819,
+ "v_peak": 2.38048097033912,
+ "accel_peak": 3.6000000000002044,
+ "simulated_api_calls": 1,
+ "simulated_check_s": 118.6,
+ "scenario": "95 秒取原位姿，两帧执行延迟。测试接口使用模拟预读结果，未发往平台。"
+}

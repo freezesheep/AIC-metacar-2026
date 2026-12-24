@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停车区违规检测 · 采样回放</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#162a42;font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1520px,96%);margin:20px auto 40px}
+header,.line,nav,.title,.stats,.row,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.title,figcaption{justify-content:space-between}
+h1,h2,p,figure{margin:0}h1{font-size:23px}h2{font-size:16px}
+.muted,small,summary{color:#556a80}small{font-size:12px}
+.pill{color:#126b5a;background:#dcf3ed;font-weight:600;border-radius:6px;padding:4px 10px}
+nav,section,details{background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:14px 16px;margin-top:14px;min-width:0}
+a{color:#155abb;text-decoration:none}a:hover{text-decoration:underline}
+button{cursor:pointer;border:1px solid #cfdae5;background:#fff;border-radius:7px;padding:7px 13px;font:inherit;color:#193551}
+button:hover{background:#edf5ff}button:disabled{opacity:.46;cursor:auto}
+#play{background:#195db9;color:white;border-color:#195db9;min-width:74px}
+input{flex:1;min-width:130px;accent-color:#195db9;cursor:pointer}
+#stamp{font-size:18px;font-weight:600;min-width:78px}#counter{white-space:nowrap}
+.layout{display:grid;grid-template-columns:1.24fr 1fr;gap:14px;align-items:start}
+#cameras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+figure{background:#f2f6fa;border-radius:8px;overflow:hidden}
+figure a,figure .missing{display:grid;place-items:center;background:#112239;aspect-ratio:4/3;color:white}
+figure img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;cursor:zoom-in}
+figcaption{padding:7px 10px;gap:2px;overflow-wrap:anywhere}
+svg{margin:12px 0 6px;width:100%;display:block;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:12px}
+.stats b{display:block;font-size:16px}
+details{overflow:auto}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid #e7edf3}
+th{color:#5a6c80;font-weight:500}
+#issues{color:#8b480e;background:#fff8e9;border-color:#e9d5ab;max-height:210px}
+#issues summary{color:inherit}#meta{overflow-wrap:anywhere}
+@media(max-width:940px){.layout{grid-template-columns:1fr;gap:0}}
+@media(max-width:560px){#cameras{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav{gap:6px}nav input{order:4;flex-basis:100%}button{padding:6px 9px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="row"><h1>停车区违规检测</h1><span id="mode" class="pill">静止采样回放</span></div><p id="meta" class="muted"></p></div>
+<div class="row"><a id="calibration" hidden href="calibration.html">相机投影复核 ↗</a><a href="static.json">场景数据</a><a href="controls.csv">控制记录</a><a href="summary.json">采集摘要</a></div>
+</header>
+<nav aria-label="回放时间轴">
+<button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<input id="time" type="range" aria-label="选择采样帧" min="0" value="0" step="1">
+<span id="stamp"></span><span id="counter" class="muted"></span>
+</nav>
+<details id="issues" hidden><summary id="notice"></summary><ul id="warnings"></ul></details>
+<div class="layout">
+<section>
+<div class="title"><h2>相机原图</h2><small>点击图像查看原始分辨率</small></div>
+<div id="cameras"></div>
+</section>
+<div>
+<section>
+<div class="title"><h2>停车区俯视图</h2><a href="map.svg" target="_blank" rel="noopener">查看大图 ↗</a></div>
+<svg viewBox="0 0 1020 710" role="img" aria-label="主车和已知停车区域"><g id="base"></g><g id="ego"></g></svg>
+<p class="muted" id="regions"></p>
+<div class="stats" id="stats"></div>
+</section>
+<section><div class="title"><h2>采集记录</h2><a id="sample">本帧数据 ↗</a></div><div class="stats" id="quality"></div></section>
+</div></div>
+<section id="markers" hidden>
+<div class="title"><h2>车辆小地图 · 全程汇总</h2><a href="plan.json">路线与观测记录 ↗</a></div>
+<p class="muted" id="routeNote"></p>
+<div style="overflow:auto"><table><thead><tr><th>地图标记</th><th>目标</th><th>位置 X / Y (m)</th><th>区域估计</th><th>贴纸编号</th><th>观测次数</th><th>查看原图</th></tr></thead><tbody id="tracks"></tbody></table></div>
+</section>
+<details open><summary>本帧相机标定 · 安装位置与朝向</summary><table><thead><tr><th>相机</th><th>方向</th><th>标称分辨率</th><th>视场角</th><th>安装位置 X / Y / Z (m)</th><th>欧拉角 X / Y / Z (°)</th><th>内参矩阵</th></tr></thead><tbody id="cal"></tbody></table></details>
+<details><summary>停车区域坐标与尺寸</summary><table><thead><tr><th>ID</th><th>区域类型</th><th>X (m)</th><th>Y (m)</th><th>长 (m)</th><th>宽 (m)</th><th>航向 (°)</th></tr></thead><tbody id="areas"></tbody></table></details>
+</main>
+<script>
+"use strict";
+const {meta,summary,samples,base,result}=/*DATA*/;
+const $=id=>document.getElementById(id);
+const fmt=(n,k=2)=>Number.isFinite(n)?n.toFixed(k):"—";
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+const tableRow=(id,values)=>{const tr=el('tr');for(const value of values)tr.append(el('td',value));$(id).append(tr)};
+function stats(id,rows){
+  $(id).replaceChildren();
+  for(const [key,val] of rows){const block=el("div");block.append(el("small",key),el("b",val));$(id).append(block)}
+}
+function direction(cam){
+  const yaw=cam?.orientation?.ori_z;
+  if(!Number.isFinite(yaw))return "未标定";
+  return ["前视","右前","右视","右后","后视","左后","左视","左前"][Math.round(((yaw%360)+360)%360/45)%8];
+}
+$("meta").textContent=[meta.scene||"未命名场景",meta.created_at, "MetaCar "+meta.metacar].join("   ·   ");
+if(meta.mode==="survey"||meta.mode==="patrol"){
+  $("mode").textContent=(meta.mode==="patrol"?"外圈巡检":"短程采集")+" · "+(summary.survey.completed?"已停稳":"需复核");
+  $("calibration").hidden=!summary.calibration?.page;
+  $("meta").textContent+="   ·   目标 "+fmt(meta.survey.distance_m)+" m，实走 "+fmt(summary.survey.progress_m,3)+" m";
+}
+if(result.markers){
+  $("markers").hidden=false;
+  $("routeNote").textContent="计划路线 "+fmt(result.route_m)+" m，使用 "+result.distinct_frames+" 组不同画面。远景圈仅表示该处疑似有车，不能按圈数统计车辆。停车区内仍可能有压线或越界。";
+  if(result.stage==="detect"){
+    const a=$("markers").querySelector("a");
+    a.href="detect.html";a.textContent="查看编号与原图证据 ↗";
+    $("routeNote").textContent="多帧定位 "+result.markers.length+" 辆车。红色轮廓表示违规，绿色表示正常，橙色表示待核。问号表示编号待核。";
+  }
+  const files=new Map();
+  samples.forEach((s,i)=>s.images.forEach(im=>{if(im.file)files.set(im.file,i)}));
+  for(const m of result.markers){
+    const r=el("tr");
+    for(const v of [m.mark,m.coarse?"远景提示":"近景目标",m.center.map(c=>fmt(c)).join(" / "),m.zone,
+        m.report_id||m.sticker||(m.candidate?m.candidate+"?":m.coarse?"—":m.conflict?"编号冲突":"待确认"),m.sightings]) r.append(el("td",v));
+    const td=el("td"), best=m.views[0];
+    if(files.has(best.file)){
+      const button=el("button",fmt(best.time_s)+" s · 相机 "+best.camera);
+      button.onclick=()=>{pick(files.get(best.file));$("cameras").scrollIntoView({block:"center"})};
+      td.append(button);
+    }
+    r.append(td);$("tracks").append(r);
+  }
+}
+$("base").innerHTML=base;
+$("regions").textContent=Object.entries(summary.region_types).map(([k,v])=>k+" "+v).join("　")||"未提供停车区边界";
+$("time").max=samples.length-1;
+$("play").disabled=samples.length<2;
+stats("quality",[["图像总数",summary.images],["采样组数",samples.length],["控制帧数",summary.recording.received??"—"],
+  ["最大位移",fmt(summary.max_drift_m,3)+" m"],["速度峰值",fmt(summary.max_speed_mps,3)+" m/s"],["P 挡回显",fmt(summary.recording.park_echo_s,3)+" s"],
+  ...(summary.survey?[["最大横偏",fmt(summary.survey.max_abs_cross_m,3)+" m"],["加速度绝对值峰值",fmt(summary.survey.max_abs_accel_mps2)+" m/s²"],["停车原因",summary.recording.reason]]:[])]);
+for(const r of meta.vla_extension.regions)tableRow("areas",[r.id,["正常停车","禁停","功能区"][r.type],...[r.pos_x,r.pos_y,r.length,r.width,r.ori_z].map(n=>fmt(n))]);
+if(summary.warnings.length){
+  $("issues").hidden=false;$("notice").textContent=summary.warnings.length+" 条采集提示，展开查看";
+  for(const w of summary.warnings)$("warnings").append(el('li',w));
+}
+let i=0, timer=null;
+function render(index){
+  i=Math.max(0,Math.min(samples.length-1,index));
+  const s=samples[i], p=s.pose_gnss, cams=s.sensor.ego_rgb_cams;
+  $("time").value=i;$("counter").textContent=(i+1)+" / "+samples.length;
+  $("stamp").textContent=fmt(s.scene_status.used_time,3)+" s";
+  $("prev").disabled=i===0;$("next").disabled=i===samples.length-1;
+  $("ego").innerHTML=s.layer;$("sample").href=s.source;
+  stats("stats",[["主车 X",fmt(p.pos_x,3)+" m"],["主车 Y",fmt(p.pos_y,3)+" m"],["航向",fmt(p.ori_z)+"°"],
+     ["带方向车速",fmt(s.main_vehicle.speed,3)+" m/s"],["挡位",s.gear],["任务时限",fmt(s.scene_status.time_limit,1)+" s"],
+     ...(s.survey?[[meta.mode==="patrol"?"沿程":"前移",fmt(s.survey.progress_m,3)+" m"],["横偏",fmt(s.survey.offset_m,3)+" m"],["阶段",s.survey.phase]]:[])]);
+  $("cameras").replaceChildren();$("cal").replaceChildren();
+  for(const im of s.images){
+    const cam=cams.find(c=>c.id===im.id), label=direction(cam)+" · "+im.id;
+    const fig=el("figure"), caption=el("figcaption");
+    if(im.file){
+      const a=el("a"), pic=el("img");
+      a.href=im.file;a.target="_blank";a.rel="noopener";pic.src=im.file;pic.alt=label;
+      a.append(pic);fig.append(a);
+    }else{
+      const msg=el("div",im.warning||"无图像");msg.className="missing";fig.append(msg);
+    }
+    caption.append(el("b",label),el("small",im.file?im.width+" × "+im.height:"缺图"));
+    fig.append(caption);$("cameras").append(fig);
+  }
+  if(!s.images.length)$("cameras").textContent="本帧没有相机画面";
+  for(const c of cams){
+    const a=c.orientation, q=c.position;
+    tableRow("cal",[c.id,direction(c),c.image_width+" × "+c.image_height,fmt(c.fov)+"°",
+      [q.x,q.y,q.z].map(n=>fmt(n,3)).join(" / "),[a.ori_x,a.ori_y,a.ori_z].map(n=>fmt(n)).join(" / "),
+      c.intrinsic_matrix.map(n=>fmt(n)).join(", ")]);
+  }
+}
+function pause(){clearTimeout(timer);timer=null;$("play").textContent="播放"}
+function tick(){
+  if(i>=samples.length-1){pause();return}
+  const delay=samples[i+1].scene_status.used_time-samples[i].scene_status.used_time;
+  timer=setTimeout(()=>{render(i+1);tick()},Math.max(40,delay*1000));
+}
+function pick(n){pause();render(n)}
+$("time").oninput=e=>pick(Number(e.target.value));
+$("prev").onclick=()=>pick(i-1);$("next").onclick=()=>pick(i+1);
+$("play").onclick=()=>{if(timer!==null){pause();return}if(i===samples.length-1)render(0);$("play").textContent="暂停";tick()};
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft")pick(i-1);
+  if(e.key==="ArrowRight")pick(i+1);
+});
+render(0);
+</script></body></html>

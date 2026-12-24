@@ -1,0 +1,1475 @@
+{
+  "run": "20261222_144816_716331",
+  "seed": 20261222,
+  "assumed_known": true,
+  "parked_radius_m": 2.55,
+  "cone_radius_m": 0.35,
+  "range_m": 15.0,
+  "cases": [
+    {
+      "name": "实测坐标",
+      "cars": [
+        [
+          12.04,
+          0.17
+        ],
+        [
+          12.97,
+          9.06
+        ],
+        [
+          15.03,
+          24.73
+        ],
+        [
+          40.01,
+          -0.15
+        ],
+        [
+          40.19,
+          14.32
+        ],
+        [
+          40.53,
+          32.88
+        ]
+      ],
+      "cones": [],
+      "original": {
+        "cost": 108.816,
+        "length_m": 189.7,
+        "estimated_s": 91.28,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 3,
+        "perimeter_m": 209.82,
+        "min_sampled_body_gap_m": 1.934,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 127.0,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 247.939,
+            "length_m": 209.82,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 108.816,
+            "length_m": 189.7,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 158.841,
+            "length_m": 234.81,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "六车移位",
+      "cars": [
+        [
+          17.0,
+          0.0
+        ],
+        [
+          20.0,
+          12.0
+        ],
+        [
+          24.0,
+          28.0
+        ],
+        [
+          34.0,
+          0.0
+        ],
+        [
+          33.0,
+          18.0
+        ],
+        [
+          35.0,
+          36.0
+        ]
+      ],
+      "cones": [],
+      "original": {
+        "cost": 102.804,
+        "length_m": 178.89,
+        "estimated_s": 86.37,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 4,
+        "perimeter_m": 209.82,
+        "min_sampled_body_gap_m": 1.458,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 314.0,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 314.567,
+            "length_m": 209.82,
+            "targets_in_range": 3
+          },
+          {
+            "kind": "sweep",
+            "cost": 102.804,
+            "length_m": 178.89,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 110.207,
+            "length_m": 188.67,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 118.184,
+            "length_m": 191.45,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "实测坐标加一锥",
+      "cars": [
+        [
+          12.04,
+          0.17
+        ],
+        [
+          12.97,
+          9.06
+        ],
+        [
+          15.03,
+          24.73
+        ],
+        [
+          40.01,
+          -0.15
+        ],
+        [
+          40.19,
+          14.32
+        ],
+        [
+          40.53,
+          32.88
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ]
+      ],
+      "original": {
+        "cost": 111.821,
+        "length_m": 190.4,
+        "estimated_s": 91.6,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.934,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 143.7,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 299.032,
+            "length_m": 232.12,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 111.821,
+            "length_m": 190.4,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "实测坐标加三锥",
+      "cars": [
+        [
+          12.04,
+          0.17
+        ],
+        [
+          12.97,
+          9.06
+        ],
+        [
+          15.03,
+          24.73
+        ],
+        [
+          40.01,
+          -0.15
+        ],
+        [
+          40.19,
+          14.32
+        ],
+        [
+          40.53,
+          32.88
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 299.032,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 6,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 5,
+        "no_near_view": [
+          [
+            15.03,
+            24.73
+          ]
+        ],
+        "elapsed_ms": 126.3,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 299.032,
+            "length_m": 232.12,
+            "targets_in_range": 6
+          }
+        ]
+      },
+      "alternative": {
+        "cost": 117.197,
+        "length_m": 193.32,
+        "estimated_s": 92.89,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.033,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 94.6,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 299.032,
+            "length_m": 232.12,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 117.197,
+            "length_m": 193.32,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "六车移位加三锥",
+      "cars": [
+        [
+          17.0,
+          0.0
+        ],
+        [
+          20.0,
+          12.0
+        ],
+        [
+          24.0,
+          28.0
+        ],
+        [
+          34.0,
+          0.0
+        ],
+        [
+          33.0,
+          18.0
+        ],
+        [
+          35.0,
+          36.0
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 103.51,
+        "length_m": 179.0,
+        "estimated_s": 86.49,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 3,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.458,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 378.8,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 369.929,
+            "length_m": 232.12,
+            "targets_in_range": 2
+          },
+          {
+            "kind": "sweep",
+            "cost": 103.51,
+            "length_m": 179.0,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 110.207,
+            "length_m": 188.67,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "中心密集加三锥",
+      "cars": [
+        [
+          17.0,
+          0.0
+        ],
+        [
+          23.0,
+          23.0
+        ],
+        [
+          23.0,
+          29.0
+        ],
+        [
+          34.0,
+          0.0
+        ],
+        [
+          29.0,
+          23.0
+        ],
+        [
+          29.0,
+          29.0
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 369.929,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 2,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 2,
+        "no_near_view": [
+          [
+            23.0,
+            23.0
+          ],
+          [
+            23.0,
+            29.0
+          ],
+          [
+            29.0,
+            23.0
+          ],
+          [
+            29.0,
+            29.0
+          ]
+        ],
+        "elapsed_ms": 233.1,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 369.929,
+            "length_m": 232.12,
+            "targets_in_range": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥01",
+      "cars": [
+        [
+          16.93,
+          0.0
+        ],
+        [
+          35.21,
+          0.0
+        ],
+        [
+          10.37,
+          37.22
+        ],
+        [
+          24.82,
+          15.97
+        ],
+        [
+          21.53,
+          38.96
+        ],
+        [
+          29.83,
+          35.11
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 111.159,
+        "length_m": 189.02,
+        "estimated_s": 90.7,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 0.901,
+        "finish_grid_gap_m": 2.487,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 256.5,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 331.587,
+            "length_m": 232.12,
+            "targets_in_range": 4
+          },
+          {
+            "kind": "sweep",
+            "cost": 111.159,
+            "length_m": 189.02,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥02",
+      "cars": [
+        [
+          19.81,
+          0.0
+        ],
+        [
+          34.36,
+          0.0
+        ],
+        [
+          39.59,
+          39.2
+        ],
+        [
+          41.62,
+          24.81
+        ],
+        [
+          15.44,
+          18.39
+        ],
+        [
+          13.63,
+          31.72
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 108.822,
+        "length_m": 188.71,
+        "estimated_s": 90.73,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.078,
+        "finish_grid_gap_m": 2.487,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 269.9,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 314.457,
+            "length_m": 232.12,
+            "targets_in_range": 5
+          },
+          {
+            "kind": "sweep",
+            "cost": 108.822,
+            "length_m": 188.71,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥03",
+      "cars": [
+        [
+          20.88,
+          0.0
+        ],
+        [
+          33.51,
+          0.0
+        ],
+        [
+          19.12,
+          35.67
+        ],
+        [
+          11.32,
+          11.19
+        ],
+        [
+          34.47,
+          9.65
+        ],
+        [
+          37.78,
+          22.76
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 108.063,
+        "length_m": 188.45,
+        "estimated_s": 90.62,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.163,
+        "finish_grid_gap_m": 2.487,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 361.7,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 334.353,
+            "length_m": 232.12,
+            "targets_in_range": 4
+          },
+          {
+            "kind": "sweep",
+            "cost": 108.063,
+            "length_m": 188.45,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥04",
+      "cars": [
+        [
+          16.8,
+          0.0
+        ],
+        [
+          36.1,
+          0.0
+        ],
+        [
+          16.82,
+          38.87
+        ],
+        [
+          39.11,
+          14.8
+        ],
+        [
+          30.7,
+          25.62
+        ],
+        [
+          38.04,
+          35.44
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 105.259,
+        "length_m": 181.13,
+        "estimated_s": 87.51,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.23,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 259.6,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 319.286,
+            "length_m": 232.12,
+            "targets_in_range": 5
+          },
+          {
+            "kind": "sweep",
+            "cost": 105.259,
+            "length_m": 181.13,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥05",
+      "cars": [
+        [
+          20.67,
+          0.0
+        ],
+        [
+          37.15,
+          0.0
+        ],
+        [
+          25.84,
+          24.41
+        ],
+        [
+          39.53,
+          13.98
+        ],
+        [
+          41.44,
+          28.54
+        ],
+        [
+          14.2,
+          33.21
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 105.555,
+        "length_m": 180.94,
+        "estimated_s": 87.44,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 3,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.23,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 405.2,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 315.482,
+            "length_m": 232.12,
+            "targets_in_range": 5
+          },
+          {
+            "kind": "sweep",
+            "cost": 105.555,
+            "length_m": 180.94,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 112.004,
+            "length_m": 192.81,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥06",
+      "cars": [
+        [
+          16.82,
+          0.0
+        ],
+        [
+          30.57,
+          0.0
+        ],
+        [
+          15.22,
+          9.64
+        ],
+        [
+          28.32,
+          34.81
+        ],
+        [
+          33.03,
+          17.64
+        ],
+        [
+          10.19,
+          21.71
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 348.653,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 3,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 4,
+        "no_near_view": [
+          [
+            28.32,
+            34.81
+          ],
+          [
+            33.03,
+            17.64
+          ]
+        ],
+        "elapsed_ms": 202.7,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 348.653,
+            "length_m": 232.12,
+            "targets_in_range": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥07",
+      "cars": [
+        [
+          13.54,
+          0.0
+        ],
+        [
+          31.97,
+          0.0
+        ],
+        [
+          41.56,
+          39.02
+        ],
+        [
+          38.71,
+          13.4
+        ],
+        [
+          25.35,
+          23.35
+        ],
+        [
+          19.57,
+          38.75
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 315.543,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 5,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 5,
+        "no_near_view": [
+          [
+            25.35,
+            23.35
+          ]
+        ],
+        "elapsed_ms": 252.6,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 315.543,
+            "length_m": 232.12,
+            "targets_in_range": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥08",
+      "cars": [
+        [
+          14.42,
+          0.0
+        ],
+        [
+          35.95,
+          0.0
+        ],
+        [
+          39.35,
+          19.01
+        ],
+        [
+          35.47,
+          25.99
+        ],
+        [
+          41.97,
+          12.81
+        ],
+        [
+          11.53,
+          9.55
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 311.684,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 5,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 5,
+        "no_near_view": [
+          [
+            35.47,
+            25.99
+          ]
+        ],
+        "elapsed_ms": 160.1,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 311.684,
+            "length_m": 232.12,
+            "targets_in_range": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥09",
+      "cars": [
+        [
+          17.03,
+          0.0
+        ],
+        [
+          31.85,
+          0.0
+        ],
+        [
+          22.88,
+          32.33
+        ],
+        [
+          10.0,
+          19.56
+        ],
+        [
+          15.48,
+          38.96
+        ],
+        [
+          36.69,
+          35.14
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 102.388,
+        "length_m": 176.53,
+        "estimated_s": 85.36,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 3,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.557,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 281.9,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 331.103,
+            "length_m": 232.12,
+            "targets_in_range": 4
+          },
+          {
+            "kind": "sweep",
+            "cost": 102.388,
+            "length_m": 176.53,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 108.323,
+            "length_m": 189.02,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥10",
+      "cars": [
+        [
+          17.59,
+          0.0
+        ],
+        [
+          35.5,
+          0.0
+        ],
+        [
+          29.59,
+          40.75
+        ],
+        [
+          21.68,
+          27.63
+        ],
+        [
+          15.53,
+          28.55
+        ],
+        [
+          11.88,
+          16.48
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 102.161,
+        "length_m": 179.58,
+        "estimated_s": 86.58,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 3,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 0.918,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 270.5,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 331.214,
+            "length_m": 232.12,
+            "targets_in_range": 4
+          },
+          {
+            "kind": "sweep",
+            "cost": 102.161,
+            "length_m": 179.58,
+            "targets_in_range": 6
+          },
+          {
+            "kind": "sweep",
+            "cost": 109.21,
+            "length_m": 190.18,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥11",
+      "cars": [
+        [
+          16.34,
+          0.0
+        ],
+        [
+          37.31,
+          0.0
+        ],
+        [
+          15.76,
+          26.97
+        ],
+        [
+          9.93,
+          21.04
+        ],
+        [
+          15.73,
+          12.23
+        ],
+        [
+          29.02,
+          35.13
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 108.441,
+        "length_m": 178.29,
+        "estimated_s": 86.68,
+        "near_fraction": [
+          1.0,
+          1.0
+        ],
+        "targets_in_range": 6,
+        "kind": "sweep",
+        "entry_occupied": false,
+        "repaired": true,
+        "feasible": 2,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.186,
+        "finish_grid_gap_m": 1.593,
+        "views_any": 6,
+        "views_near": 6,
+        "no_near_view": [],
+        "elapsed_ms": 321.9,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 348.353,
+            "length_m": 232.12,
+            "targets_in_range": 3
+          },
+          {
+            "kind": "sweep",
+            "cost": 108.441,
+            "length_m": 178.29,
+            "targets_in_range": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "随机移位加三锥12",
+      "cars": [
+        [
+          15.37,
+          0.0
+        ],
+        [
+          30.02,
+          0.0
+        ],
+        [
+          19.42,
+          37.42
+        ],
+        [
+          30.65,
+          20.65
+        ],
+        [
+          10.86,
+          34.22
+        ],
+        [
+          17.19,
+          10.25
+        ]
+      ],
+      "cones": [
+        [
+          23.0,
+          -6.0
+        ],
+        [
+          21.0,
+          16.5
+        ],
+        [
+          26.0,
+          39.1
+        ]
+      ],
+      "original": {
+        "cost": 334.122,
+        "length_m": 232.12,
+        "estimated_s": 110.66,
+        "near_fraction": [
+          1.0,
+          0.625
+        ],
+        "targets_in_range": 4,
+        "kind": "perimeter",
+        "entry_occupied": false,
+        "repaired": false,
+        "feasible": 1,
+        "perimeter_m": 232.12,
+        "min_sampled_body_gap_m": 1.56,
+        "finish_grid_gap_m": 14.01,
+        "views_any": 6,
+        "views_near": 3,
+        "no_near_view": [
+          [
+            19.42,
+            37.42
+          ],
+          [
+            30.65,
+            20.65
+          ],
+          [
+            17.19,
+            10.25
+          ]
+        ],
+        "elapsed_ms": 252.9,
+        "candidates": [
+          {
+            "kind": "perimeter",
+            "cost": 334.122,
+            "length_m": 232.12,
+            "targets_in_range": 4
+          }
+        ]
+      }
+    }
+  ]
+}

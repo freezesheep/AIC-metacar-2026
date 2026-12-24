@@ -1,0 +1,181 @@
+{
+  "11": {
+    "objects": [
+      [
+        "cone",
+        17,
+        0
+      ],
+      [
+        "cone",
+        24,
+        -3
+      ],
+      [
+        "cone",
+        29,
+        0
+      ]
+    ],
+    "textured": true,
+    "complete": false,
+    "reason": null,
+    "duration_s": 49.933,
+    "body_clearance_m": 1.538,
+    "clearance_by_object_m": [
+      1.538,
+      8.743,
+      13.538
+    ],
+    "ego_x_first_confirmed_m": {
+      "1": 1.98,
+      "0": 9.71,
+      "2": 9.71
+    },
+    "route_m": 45.0,
+    "actual_end_x": 12.83,
+    "actions": [
+      "绕行受阻",
+      "让行"
+    ],
+    "update_p95_ms": 3.64,
+    "update_max_ms": 15.2,
+    "frames_over_66ms": 0,
+    "frames": 750
+  },
+  "7": {
+    "objects": [
+      [
+        "cone",
+        17,
+        0
+      ],
+      [
+        "cone",
+        24,
+        -3
+      ],
+      [
+        "cone",
+        29,
+        0
+      ]
+    ],
+    "textured": true,
+    "complete": true,
+    "reason": "目标制动",
+    "duration_s": 23.4,
+    "body_clearance_m": 2.091,
+    "clearance_by_object_m": [
+      3.18,
+      2.091,
+      3.53
+    ],
+    "ego_x_first_confirmed_m": {
+      "0": -0.15,
+      "1": 2.22,
+      "2": 7.45
+    },
+    "route_m": 47.0,
+    "actual_end_x": 44.75,
+    "actions": [
+      "绕行",
+      "绕行",
+      "绕行"
+    ],
+    "update_p95_ms": 3.89,
+    "update_max_ms": 14.74,
+    "frames_over_66ms": 0,
+    "frames": 352
+  },
+  "5": {
+    "objects": [
+      [
+        "cone",
+        17,
+        0
+      ],
+      [
+        "cone",
+        24,
+        -3
+      ],
+      [
+        "cone",
+        29,
+        0
+      ]
+    ],
+    "textured": true,
+    "complete": true,
+    "reason": "目标制动",
+    "duration_s": 23.4,
+    "body_clearance_m": 2.091,
+    "clearance_by_object_m": [
+      3.18,
+      2.091,
+      3.53
+    ],
+    "ego_x_first_confirmed_m": {
+      "0": -0.15,
+      "1": 2.22,
+      "2": 7.45
+    },
+    "route_m": 47.0,
+    "actual_end_x": 44.75,
+    "actions": [
+      "绕行",
+      "绕行",
+      "绕行"
+    ],
+    "update_p95_ms": 4.57,
+    "update_max_ms": 29.32,
+    "frames_over_66ms": 0,
+    "frames": 352
+  },
+  "3": {
+    "objects": [
+      [
+        "cone",
+        17,
+        0
+      ],
+      [
+        "cone",
+        24,
+        -3
+      ],
+      [
+        "cone",
+        29,
+        0
+      ]
+    ],
+    "textured": true,
+    "complete": true,
+    "reason": "目标制动",
+    "duration_s": 23.4,
+    "body_clearance_m": 2.091,
+    "clearance_by_object_m": [
+      3.18,
+      2.091,
+      3.53
+    ],
+    "ego_x_first_confirmed_m": {
+      "0": -0.15,
+      "1": 2.22,
+      "2": 7.45
+    },
+    "route_m": 47.0,
+    "actual_end_x": 44.75,
+    "actions": [
+      "绕行",
+      "绕行",
+      "绕行"
+    ],
+    "update_p95_ms": 4.42,
+    "update_max_ms": 29.83,
+    "frames_over_66ms": 0,
+    "frames": 352
+  }
+}

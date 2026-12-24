@@ -1,0 +1,35 @@
+"""首版视觉融合参数，距离为米。线宽、观测误差均需用本题实采校正。"""
+
+SLOT_LENGTH = (3.8, 7.2)
+SLOT_WIDTH = (1.9, 3.6)
+LINE_HALF_WIDTH = 0.075  # 先把 SDK 矩形边界视为停车线中心
+CROSS_FRACTION = 0.10  # 车身占地进入两格各超过此比例时标记跨位
+MIN_OBSERVATIONS = 2  # 不同仿真时刻
+MIN_PROJECTED_HEIGHT_M = 1.25  # 车底反投影估计的最低车高，排除黄网格内的路面暗块
+MIN_OCR_CONFIDENCE = 0.65
+# 只有一个完整编号票时，至少两种叠加来源或预处理要分别达到此分数。
+SINGLE_VOTE_STACK_MIN = 0.85
+MIN_VOTE_SHARE = 0.68
+MAX_TRACK_SHIFT = 1.35
+# 只用非远景框的世界坐标确认运动，距离为米，时间为平台秒。
+MOTION_WINDOW_S = 2.8
+MOTION_GAP_S = .85
+MOTION_MIN_TRAVEL_M = 2.8
+MOTION_MAX_RESIDUAL_M = .65
+STATIC_MIN_SPAN_S = 1.8
+STATIC_NEAR_TIMES = 8
+# 外圈无法拍到近景时的独立复核。只用于禁停区内部，不根据远处轮廓判压线。
+DISTANT_RANGE_M = 42.
+DISTANT_MIN_TIMES = 24
+DISTANT_MIN_SPAN_S = 12.
+DISTANT_RAY_ERROR_M = .65
+DISTANT_CENTER_SHIFT_M = .75
+DISTANT_FIT_ERROR_M = .25
+MIN_TRACK_IOU = 0.32
+SHAPE_HISTORY = 9
+MAX_SLOT_SHIFT = 0.65
+MIN_SLOT_IOU = 0.60
+LINE_FIT_ERROR = 0.07
+UNCERTAINTY_FLOOR_RATIO = 0.65  # 重复观测不能消除共同的投影偏差
+MIN_REGION_COVERAGE = 0.98  # 分区门槛，防止大区掩盖未检查的小区
+REVIEW_SPACING = 4.0

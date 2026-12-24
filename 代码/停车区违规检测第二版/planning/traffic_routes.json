@@ -1,0 +1,29 @@
+{
+  "scene": "sub-vla_IllegalParkingDetection_03-1",
+  "loops": [
+    {
+      "name": "inner",
+      "x": 11.25255,
+      "y": 12.190459,
+      "width": 25.996405,
+      "height": 25.106195,
+      "radius": 4.968272,
+      "speed": 2.916092,
+      "offset": 0.905312
+    },
+    {
+      "name": "outer",
+      "x": 6.466087,
+      "y": 3.552261,
+      "width": 39.605463,
+      "height": 39.867913,
+      "radius": 8.0,
+      "speed": 2.821301,
+      "offset": 2.033187
+    }
+  ],
+  "sources": [
+    "live/20261224_085618_493128",
+    "20261223_194411_439493_0_end_step25"
+  ]
+}

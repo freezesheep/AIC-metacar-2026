@@ -1,0 +1,8 @@
+# Python 3.12，采集、回放、导航及离线 OCR / YOLOX 推理
+metacar==0.4.0
+numpy==2.5.5
+opencv-python==5.1.0.95
+rapidocr==3.9.2
+onnxruntime==1.32.0
+shapely==2.2.0
+pillow==13.0.0

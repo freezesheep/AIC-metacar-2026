@@ -1,0 +1,21 @@
+{
+  "dec20_silver": {
+    "min_frame_recall": 1.0,
+    "max_barrier_fp": 0
+  },
+  "clean_street": {
+    "max_vehicle_fp": 0,
+    "max_barrier_fp": 0,
+    "min_cone_hits": 8
+  },
+  "synthetic": {
+    "required_hits": [
+      ["银色波形护栏", 4],
+      ["银灰横栏", 4],
+      ["纯橙挡板", 4],
+      ["纯橙挡板", 8],
+      ["红白挡板", 4],
+      ["红白挡板", 8]
+    ]
+  }
+}

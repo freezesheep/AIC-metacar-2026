@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+logs/
+captures/
+approaches/
+reviews/
+patrols/
+inspections/
+decisions/
+submissions/

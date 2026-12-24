@@ -1,0 +1,62 @@
+[
+  {
+    "Hash": "BF322D1905E95835AB89E673585493277C81EDE81245A55100D450D4BFF25C24",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\__init__.py"
+  },
+  {
+    "Hash": "40A237695FD216435DB4A42CDC09A7FE592BDC50247AB26A580805658E29D92A",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\assignment.py"
+  },
+  {
+    "Hash": "6FCA20B99686022061C75146AAF9BE4BB4711272D7F840CDB101D130269A163A",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\footprint.py"
+  },
+  {
+    "Hash": "134BB8FE033FE0A06D529A968413B68C5DFFCDAFE1E41904A3957E906A561B53",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\identification.py"
+  },
+  {
+    "Hash": "E4DD96F4A1A803DDCD6FBD65B168D8887F3C7030ABA543D95347776C042F93E6",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\motion.py"
+  },
+  {
+    "Hash": "690424A843FAACBD06767CDB3186AAAFFD667D69BA62FF15A17169967DC34704",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\positions.py"
+  },
+  {
+    "Hash": "E10FC01925EC4D06F7A7B32CC03913359652E0E83D68AF275577771607394D1D",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\refine.py"
+  },
+  {
+    "Hash": "F478B90C37EB1876A019A9B2237335172D6C437C78E54AA3469C6DF38E2A8ACC",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\result.py"
+  },
+  {
+    "Hash": "2B970AEE8F71CF1CF08C833CFDBDCF1879CA918EB37A376A76E125ED5BA83DC3",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\review.py"
+  },
+  {
+    "Hash": "E7946D3CA60404F69ADB46728CF1B40CCA26E732FDE9937EDCE27DEEA465B094",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\settings.py"
+  },
+  {
+    "Hash": "48D2C1E2D75DA6E9D0CB68A857160D1C06A0ED8216C22C7A93A8C35F3915B0BE",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\tracking.py"
+  },
+  {
+    "Hash": "D90614272B849929F43D6489015445C624AEE5C4F9177D04B8358CCE92B1207E",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\violation.py"
+  },
+  {
+    "Hash": "630B76A89AEB3FDF693F670C3BE0162C2FB80829F9C4472AABEB676B256521EC",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detection\\votes.py"
+  },
+  {
+    "Hash": "4F5411037AE96CB31869988375A396E19F6B17C87B11DA2198F167A15FFB9E1A",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\controller.py"
+  },
+  {
+    "Hash": "4495495C2B102CBA24E2BDCBEA4C3E30CCF84F10E034999E32EF3856C08DA183",
+    "Path": "C:\\Users\\32532\\Desktop\\AiC\\代码\\停车区违规检测\\detect.py"
+  }
+]

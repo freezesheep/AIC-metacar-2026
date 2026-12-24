@@ -1,0 +1,166 @@
+{
+  "scene_status": {
+    "sub_scene_name": "sub-vla_IllegalParkingDetection_03-1",
+    "used_time": 23.549181,
+    "time_limit": 120.0,
+    "end_point": null
+  },
+  "pose_gnss": {
+    "pos_x": 11.166,
+    "pos_y": 14.422,
+    "pos_z": -0.032,
+    "vel_x": 1.172,
+    "vel_y": -0.329,
+    "vel_z": -0.005,
+    "ori_x": 0.019,
+    "ori_y": -359.786,
+    "ori_z": 326.223
+  },
+  "images": [
+    {
+      "id": "0",
+      "file": "frames/00107_00.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "6ed69582f9070bb244b989ead2b61d9e9a6787627a6cf64c800d8316ed377f0c"
+    },
+    {
+      "id": "1",
+      "file": "frames/00107_01.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "5a4b0cdc61c51167a6555573b48ea556ace41ce4d2685947bbe692122bcd356a"
+    },
+    {
+      "id": "2",
+      "file": "frames/00107_02.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "f61ff756a13b5f89691fab680367703e77e30c9f560da123725a5e975d06148c"
+    },
+    {
+      "id": "3",
+      "file": "frames/00107_03.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "1c1eb3626b6ef38ac01c6d5831630c412644b7236b336d0966faeefdf019b328"
+    }
+  ],
+  "main_vehicle": {
+    "id": 16162,
+    "length": 4.814,
+    "width": 2.18
+  },
+  "sensor": {
+    "ego_rgb_cams": [
+      {
+        "id": "0",
+        "position": {
+          "x": 1.67,
+          "y": 0.0,
+          "z": 1.91
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 0.0
+        },
+        "fov": 125.666191,
+        "intrinsic_matrix": [
+          123.168045,
+          0.0,
+          320.0,
+          0.0,
+          123.168053,
+          240.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 640,
+        "image_height": 480
+      },
+      {
+        "id": "1",
+        "position": {
+          "x": 0.0,
+          "y": -1.09,
+          "z": 1.91
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 90.0
+        },
+        "fov": 125.666191,
+        "intrinsic_matrix": [
+          123.168045,
+          0.0,
+          320.0,
+          0.0,
+          123.168053,
+          240.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 640,
+        "image_height": 480
+      },
+      {
+        "id": "2",
+        "position": {
+          "x": 0.0,
+          "y": 1.09,
+          "z": 1.91
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 270.0
+        },
+        "fov": 125.666191,
+        "intrinsic_matrix": [
+          123.168045,
+          0.0,
+          320.0,
+          0.0,
+          123.168053,
+          240.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 640,
+        "image_height": 480
+      },
+      {
+        "id": "3",
+        "position": {
+          "x": -2.17,
+          "y": 0.0,
+          "z": 1.91
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 180.0
+        },
+        "fov": 125.666191,
+        "intrinsic_matrix": [
+          123.168045,
+          0.0,
+          320.0,
+          0.0,
+          123.168053,
+          240.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 640,
+        "image_height": 480
+      }
+    ]
+  }
+}

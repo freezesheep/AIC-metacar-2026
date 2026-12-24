@@ -1,0 +1,689 @@
+{
+  "sample_model": "Synthetic 640x480 front camera. Single/mixed trials use 9 frames at 5 Hz. Closed loop checks one 45 m straight with 2-frame latency, no OCR, scoring or platform.",
+  "single": {
+    "red": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 9,
+      "located": 9,
+      "false_motion": 0,
+      "false_motion_at": [],
+      "misses": []
+    },
+    "blue": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 9,
+      "located": 9,
+      "false_motion": 0,
+      "false_motion_at": [],
+      "misses": []
+    },
+    "green": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 9,
+      "located": 9,
+      "false_motion": 0,
+      "false_motion_at": [],
+      "misses": []
+    },
+    "silver": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 9,
+      "located": 0,
+      "false_motion": 3,
+      "false_motion_at": [
+        [
+          20.0,
+          -4.0
+        ],
+        [
+          20.0,
+          0.0
+        ],
+        [
+          20.0,
+          4.0
+        ]
+      ],
+      "misses": []
+    },
+    "cone": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 8,
+      "located": 0,
+      "false_motion": 0,
+      "false_motion_at": [],
+      "misses": [
+        [
+          [
+            "cone",
+            20.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    "fence": {
+      "tests": 9,
+      "detected": 9,
+      "confirmed": 8,
+      "located": 0,
+      "false_motion": 0,
+      "false_motion_at": [],
+      "misses": [
+        [
+          [
+            "fence",
+            20.0,
+            0.0
+          ]
+        ]
+      ]
+    }
+  },
+  "mixed": {
+    "spread": {
+      "objects": [
+        [
+          "red",
+          11,
+          -5
+        ],
+        [
+          "silver",
+          11,
+          5
+        ],
+        [
+          "cone",
+          13,
+          -1.6
+        ],
+        [
+          "cone",
+          13,
+          1.6
+        ],
+        [
+          "fence",
+          12,
+          0
+        ]
+      ],
+      "detected_indices": [
+        0,
+        1,
+        4
+      ],
+      "confirmed_indices": [
+        0,
+        1,
+        4
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [
+        0
+      ],
+      "unmatched_confirmed_track_count": 0
+    },
+    "behind_parked": {
+      "objects": [
+        [
+          "red",
+          10,
+          0
+        ],
+        [
+          "cone",
+          15,
+          0
+        ],
+        [
+          "fence",
+          17,
+          0
+        ]
+      ],
+      "detected_indices": [
+        0
+      ],
+      "confirmed_indices": [
+        0
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [
+        0
+      ],
+      "unmatched_confirmed_track_count": 0
+    },
+    "partly_behind": {
+      "objects": [
+        [
+          "red",
+          10,
+          0
+        ],
+        [
+          "silver",
+          13,
+          3.8
+        ],
+        [
+          "cone",
+          12,
+          -4
+        ]
+      ],
+      "detected_indices": [
+        0,
+        2
+      ],
+      "confirmed_indices": [
+        0,
+        2
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 1
+    },
+    "nearby_cones": {
+      "objects": [
+        [
+          "cone",
+          14,
+          -0.55
+        ],
+        [
+          "cone",
+          14,
+          0
+        ],
+        [
+          "cone",
+          14,
+          0.55
+        ]
+      ],
+      "detected_indices": [
+        0,
+        1,
+        2
+      ],
+      "confirmed_indices": [
+        0,
+        1,
+        2
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "independent_cones": {
+      "objects": [
+        [
+          "cone",
+          14,
+          -1.8
+        ],
+        [
+          "cone",
+          14,
+          0
+        ],
+        [
+          "cone",
+          14,
+          1.8
+        ]
+      ],
+      "detected_indices": [
+        0,
+        1,
+        2
+      ],
+      "confirmed_indices": [
+        0,
+        1,
+        2
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "two_fences": {
+      "objects": [
+        [
+          "fence",
+          13,
+          -2
+        ],
+        [
+          "fence",
+          13,
+          2
+        ]
+      ],
+      "detected_indices": [
+        0,
+        1
+      ],
+      "confirmed_indices": [
+        0,
+        1
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "crossing": {
+      "objects": [
+        [
+          "silver",
+          12.0,
+          -2.0
+        ]
+      ],
+      "detected_indices": [
+        0
+      ],
+      "confirmed_indices": [
+        0
+      ],
+      "moving_indices": [
+        0
+      ],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "textured_20m_cone": {
+      "objects": [
+        [
+          "cone",
+          20.0,
+          0.0
+        ]
+      ],
+      "detected_indices": [
+        0
+      ],
+      "confirmed_indices": [
+        0
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "textured_20m_fence": {
+      "objects": [
+        [
+          "fence",
+          20.0,
+          0.0
+        ]
+      ],
+      "detected_indices": [
+        0
+      ],
+      "confirmed_indices": [
+        0
+      ],
+      "moving_indices": [],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 0
+    },
+    "textured_20m_silver": {
+      "objects": [
+        [
+          "silver",
+          20.0,
+          0.0
+        ]
+      ],
+      "detected_indices": [
+        0
+      ],
+      "confirmed_indices": [
+        0
+      ],
+      "moving_indices": [
+        0
+      ],
+      "static_body_cue_indices": [],
+      "unmatched_confirmed_track_count": 1
+    }
+  },
+  "closed_loop": {
+    "staggered": {
+      "objects": [
+        [
+          "cone",
+          17,
+          0
+        ],
+        [
+          "cone",
+          24,
+          -3
+        ],
+        [
+          "cone",
+          29,
+          0
+        ]
+      ],
+      "textured": false,
+      "complete": false,
+      "reason": null,
+      "duration_s": 49.933,
+      "body_clearance_m": 1.538,
+      "clearance_by_object_m": [
+        1.538,
+        8.743,
+        13.538
+      ],
+      "ego_x_first_confirmed_m": {
+        "1": 1.98,
+        "0": 9.71,
+        "2": 9.71
+      },
+      "route_m": 45.0,
+      "actual_end_x": 12.83,
+      "actions": [
+        "绕行受阻",
+        "让行"
+      ],
+      "update_p95_ms": 3.61,
+      "update_max_ms": 9.1,
+      "frames_over_66ms": 0,
+      "frames": 750
+    },
+    "shift_last": {
+      "objects": [
+        [
+          "cone",
+          17,
+          0
+        ],
+        [
+          "cone",
+          24,
+          -3
+        ],
+        [
+          "cone",
+          29,
+          1.5
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 23.467,
+      "body_clearance_m": 2.133,
+      "clearance_by_object_m": [
+        3.173,
+        2.133,
+        4.994
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": -0.09,
+        "1": 2.22,
+        "2": 7.2
+      },
+      "route_m": 47.02,
+      "actual_end_x": 44.75,
+      "actions": [
+        "绕行",
+        "绕行",
+        "绕行"
+      ],
+      "update_p95_ms": 2.91,
+      "update_max_ms": 14.33,
+      "frames_over_66ms": 0,
+      "frames": 353
+    },
+    "three_cones": {
+      "objects": [
+        [
+          "cone",
+          14,
+          -1.8
+        ],
+        [
+          "cone",
+          14,
+          0
+        ],
+        [
+          "cone",
+          14,
+          1.8
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 24.067,
+      "body_clearance_m": 1.35,
+      "clearance_by_object_m": [
+        1.35,
+        3.089,
+        4.83
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": -0.03,
+        "1": -0.03,
+        "2": -0.03
+      },
+      "route_m": 47.33,
+      "actual_end_x": 44.74,
+      "actions": [
+        "绕行"
+      ],
+      "update_p95_ms": 2.1,
+      "update_max_ms": 18.78,
+      "frames_over_66ms": 0,
+      "frames": 362
+    },
+    "two_fences": {
+      "objects": [
+        [
+          "fence",
+          13,
+          -2
+        ],
+        [
+          "fence",
+          13,
+          2
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 24.333,
+      "body_clearance_m": 1.171,
+      "clearance_by_object_m": [
+        1.171,
+        5.056
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": -0.03,
+        "1": -0.03
+      },
+      "route_m": 47.92,
+      "actual_end_x": 44.74,
+      "actions": [
+        "绕行"
+      ],
+      "update_p95_ms": 2.6,
+      "update_max_ms": 8.35,
+      "frames_over_66ms": 0,
+      "frames": 366
+    },
+    "paint_and_cone": {
+      "objects": [
+        [
+          "red",
+          18,
+          -0.5
+        ],
+        [
+          "cone",
+          20,
+          3
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 23.6,
+      "body_clearance_m": 0.915,
+      "clearance_by_object_m": [
+        0.915,
+        6.556
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": 0.03,
+        "1": 0.03
+      },
+      "route_m": 47.04,
+      "actual_end_x": 44.74,
+      "actions": [
+        "绕行"
+      ],
+      "update_p95_ms": 3.15,
+      "update_max_ms": 11.95,
+      "frames_over_66ms": 0,
+      "frames": 355
+    },
+    "paint_mirror": {
+      "objects": [
+        [
+          "blue",
+          18,
+          0.5
+        ],
+        [
+          "cone",
+          20,
+          -3
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 23.6,
+      "body_clearance_m": 0.915,
+      "clearance_by_object_m": [
+        0.915,
+        6.556
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": 0.03,
+        "1": 0.03
+      },
+      "route_m": 47.04,
+      "actual_end_x": 44.74,
+      "actions": [
+        "绕行"
+      ],
+      "update_p95_ms": 3.16,
+      "update_max_ms": 19.75,
+      "frames_over_66ms": 0,
+      "frames": 355
+    },
+    "behind_parked": {
+      "objects": [
+        [
+          "red",
+          10,
+          0
+        ],
+        [
+          "cone",
+          15,
+          0
+        ],
+        [
+          "fence",
+          17,
+          0
+        ]
+      ],
+      "textured": false,
+      "complete": true,
+      "reason": "目标制动",
+      "duration_s": 23.467,
+      "body_clearance_m": 0.475,
+      "clearance_by_object_m": [
+        0.475,
+        3.028,
+        1.8
+      ],
+      "ego_x_first_confirmed_m": {
+        "0": -0.09,
+        "1": 4.91,
+        "2": 5.89
+      },
+      "route_m": 46.44,
+      "actual_end_x": 44.74,
+      "actions": [
+        "绕行",
+        "绕行"
+      ],
+      "update_p95_ms": 3.03,
+      "update_max_ms": 15.84,
+      "frames_over_66ms": 0,
+      "frames": 353
+    },
+    "textured_staggered": {
+      "objects": [
+        [
+          "cone",
+          17,
+          0
+        ],
+        [
+          "cone",
+          24,
+          -3
+        ],
+        [
+          "cone",
+          29,
+          0
+        ]
+      ],
+      "textured": true,
+      "complete": false,
+      "reason": null,
+      "duration_s": 49.933,
+      "body_clearance_m": 1.538,
+      "clearance_by_object_m": [
+        1.538,
+        8.743,
+        13.538
+      ],
+      "ego_x_first_confirmed_m": {
+        "1": 1.98,
+        "0": 9.71,
+        "2": 9.71
+      },
+      "route_m": 45.0,
+      "actual_end_x": 12.83,
+      "actions": [
+        "绕行受阻",
+        "让行"
+      ],
+      "update_p95_ms": 3.58,
+      "update_max_ms": 18.08,
+      "frames_over_66ms": 0,
+      "frames": 750
+    }
+  }
+}

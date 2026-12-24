@@ -1,0 +1,5 @@
+# 使用 AiC 已有 Python 3.12 即可回放与评估
+numpy==2.5.5
+opencv-python==5.1.0.95
+onnxruntime==1.32.0
+rapidocr==3.9.2

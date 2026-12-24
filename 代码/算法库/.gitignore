@@ -1,0 +1,5 @@
+# 本地解释器缓存及训练端产生的逐帧日志
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/logs/algorithm_*.log

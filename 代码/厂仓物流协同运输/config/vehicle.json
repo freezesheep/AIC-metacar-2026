@@ -1,0 +1,4 @@
+{
+  "Cargo": {"accel":3.15, "braking":5.0, "curvature":0.108, "rear":1.52, "turn_speed":3.4},
+  "Patrol":{"accel":7.9, "braking":5.2, "curvature":0.151, "rear":1.36, "turn_speed":3.8}
+}

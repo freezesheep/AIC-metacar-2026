@@ -1,0 +1,35 @@
+{
+  "scene": "模拟场景 · 文本导航与规范停车",
+  "recording": {
+    "reason": "采样窗口结束",
+    "received": 51,
+    "queued": 11,
+    "busy_frames": 0
+  },
+  "samples": 11,
+  "images": 22,
+  "cameras": {
+    "前视 / CAM-01": 11,
+    "右视 / CAM-02": 11
+  },
+  "buildings": 4,
+  "regions": 3,
+  "region_types": {
+    "停车区": 1,
+    "禁停区": 1,
+    "功能区": 1
+  },
+  "obstacle_types": {
+    "PARKING_SLOT": 7,
+    "CAR": 2
+  },
+  "slots": 7,
+  "vehicles": 2,
+  "max_speed_mps": 0.0,
+  "max_drift_m": 0.0,
+  "checked_png": true,
+  "has_controls": false,
+  "motion_source": "samples",
+  "warnings": [],
+  "map_sample": "samples/00000.json"
+}

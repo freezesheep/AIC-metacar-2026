@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能区合规检测 · 静止采集回放</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f6;color:#173945;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:24px 3.5%}
+header,.row,nav,.timeline,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{margin-bottom:20px}
+h1,h2,p{margin:0} h1{font-size:24px;letter-spacing:.04em} h2{font-size:16px}
+small,.minor{font-size:13px;color:#526d78}
+a{color:#00625e;text-decoration:none} a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=text],nav a{border:1px solid #cbdadd;background:white;border-radius:7px;padding:6px 11px}
+button,select,input[type=range]{cursor:pointer}
+button:hover{border-color:#00756b} button:disabled{opacity:.5;cursor:default}
+.active,.primary{color:white;background:#00675f;border-color:#00675f}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+section,details{border:1px solid #d7e2e5;border-radius:13px;background:white;padding:17px;min-width:0}
+section+section,details{margin-top:16px}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:14px 0 10px}
+#views button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px}
+.stage{background:#102d36;min-height:230px;height:clamp(310px,49vh,650px);display:grid;place-items:center;border-radius:8px;overflow:hidden;color:#f2faf9}
+.stage img{width:100%;height:100%;object-fit:contain;min-height:0;cursor:zoom-in}
+#caption{margin-top:9px;min-height:21px;overflow-wrap:anywhere}
+.timeline{margin:12px 0}
+input[type=range]{flex:1;min-width:80px;accent-color:#00746d}
+#pose{border-top:1px solid #dee9ea;padding-top:12px;font-variant-numeric:tabular-nums;color:#365865}
+.map{display:block;width:100%;margin:12px 0 4px;border-radius:8px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid #e4eded;overflow-wrap:anywhere}th{font-weight:500;color:#526d78}
+td:first-child{color:#6040a0;font-weight:600;max-width:140px}
+.toolbar{gap:8px;margin:10px 0}.toolbar input{flex:1;min-width:130px}.toolbar select{max-width:100%}
+#notes{padding:0;list-style:none;margin:8px 0;overflow-wrap:anywhere}
+#notes li{margin:6px 0}#notes button{padding:1px 6px;margin-left:8px}
+#status{font-size:13px;color:#177267}#status.warning,details{color:#934414}
+summary{cursor:pointer}
+dialog{border:none;border-radius:12px;padding:12px;max-width:96vw;color:inherit}dialog::backdrop{background:#061c25d9}
+dialog img{display:block;max-width:92vw;max-height:82vh;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{height:auto;aspect-ratio:4/3}main{padding:14px}section{padding:13px}h1{font-size:21px}}
+@media(max-width:510px){#views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header>
+  <div><h1>功能区合规检测 · 静止采集</h1><p class="minor" id="scene"></p></div>
+  <nav><a href="static.json">任务数据</a><a href="controls.csv" download>控制记录</a><a href="summary.json">质量摘要</a></nav>
+</header>
+<div class="grid">
+  <section>
+    <div class="row"><h2>车载相机</h2><span id="status"></span></div>
+    <div id="views"></div>
+    <div class="stage"><img id="photo" alt="当前相机原图" hidden><span id="missing"></span></div>
+    <div class="row minor" id="caption"><span id="info"></span><a id="original" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="timeline">
+      <button id="prev" aria-label="上一组">上一组</button>
+      <input id="slide" type="range" min="0" value="0" aria-label="采样序号">
+      <button id="next" aria-label="下一组">下一组</button>
+      <a id="time" title="查看该组的位姿和标定数据"></a>
+    </div>
+    <p id="pose"></p>
+  </section>
+  <aside>
+    <section>
+      <div class="row"><h2>起点与区域边界</h2><a href="map.svg" target="_blank" rel="noopener">放大地图 ↗</a></div>
+      <img class="map" src="map.svg" alt="功能区边界与首个有效定位点">
+      <table><thead><tr><th>功能区 ID</th><th>中心 X, Y (m)</th><th>长 × 宽 (m)</th><th>航向</th></tr></thead>
+      <tbody id="zones"></tbody></table>
+    </section>
+    <section>
+      <div class="row"><h2>规则牌核对</h2><button id="download" disabled>导出记录</button></div>
+      <p class="minor">选中可读的牌面画面后，手动关联功能区。规则编号不明确时请留空。</p>
+      <div class="toolbar">
+        <select id="zone" aria-label="功能区"></select>
+        <input type="text" id="rule" placeholder="规则编号（可选）" aria-label="规则编号">
+      </div>
+      <div class="toolbar">
+        <input type="text" id="note" placeholder="牌面文字或待核实内容" aria-label="核对备注">
+        <button class="primary" id="add">记录当前画面</button>
+      </div>
+      <ul id="notes"></ul>
+      <small>仅在当前页面暂存，刷新前请导出。不会提交到平台。</small>
+    </section>
+  </aside>
+</div>
+<details id="issues" hidden><summary id="warnTitle"></summary><ul id="warnings"></ul></details>
+</main>
+<dialog id="zoom"><div class="row"><span>原图预览</span><button id="close">关闭</button></div><img id="large" alt="放大画面"></dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const $ = id => document.getElementById(id);
+const {meta,summary,samples} = JSON.parse($('data').textContent);
+if(meta.mode==='patrol'){
+  document.title=document.querySelector('h1').textContent='功能区合规检测 · 巡检回放';
+  const link=document.createElement('a');
+  link.textContent='入口读牌 ↗';
+  link.href='../rules.html';
+  document.querySelector('nav').prepend(link);
+}
+if(meta.mode==='approach'){
+  document.title=document.querySelector('h1').textContent='功能区合规检测 · 靠近读牌';
+  if(summary.recording.approach?.completed){
+    const link=document.createElement('a');
+    link.textContent='查看读牌结果 ↗';
+    link.href='rules.html';
+    document.querySelector('nav').prepend(link);
+  }
+}
+const fmt = (v, n=2) => Number.isFinite(v) ? v.toFixed(n) : '—';
+const zones = meta.vla_extension.regions.filter(r=>r.type===2);
+const notes = [];
+let index=0, camera=0, current=null;
+function node(tag, parent, text) {
+  const element=document.createElement(tag);
+  element.textContent=text;
+  parent.append(element);
+  return element;
+}
+$('scene').textContent = (meta.scene||'未命名场景')+'　·　'+meta.created_at.slice(0,19).replace('T',' ')+
+  '　·　'+samples.length+' 组采样　·　'+summary.images+' 张原图　·　'+zones.length+' 个功能区';
+for(const r of zones) {
+  const tr=node('tr',$('zones'),'');
+  for(const v of [r.id,fmt(r.pos_x)+', '+fmt(r.pos_y),fmt(r.length)+' × '+fmt(r.width),fmt(r.ori_z,1)+'°']) node('td',tr,v);
+  node('option',$('zone'),'区域 '+r.id).value=r.id;
+}
+if(!zones.length) node('option',$('zone'),'未发现功能区');
+const warn=summary.warnings;
+$('status').textContent=warn.length ? warn.length+' 条提示，见页末' : '原图校验通过';
+if(warn.length) {
+  $('status').className='warning';
+  $('issues').hidden=false;
+  $('warnTitle').textContent='采集提示 · '+warn.length;
+  for(const w of warn) node('li',$('warnings'),w);
+}
+function direction(angle) {
+  if(!Number.isFinite(angle)) return '';
+  const a=(angle%360+360)%360;
+  return ['前视','右视','后视','左视'][Math.round(a/90)%4]+' ';
+}
+function show(i, selected) {
+  const oldId=current?.id;
+  index=Math.max(0,Math.min(i,samples.length-1));
+  const s=samples[index], p=s.pose_gnss, car=s.main_vehicle;
+  const cams=s.sensor.ego_rgb_cams;
+  const angle=im=>cams.find(c=>c.id===im.id)?.orientation?.ori_z;
+  const same=s.images.findIndex(im=>im.id===oldId);
+  const front=s.images.findIndex(im=>direction(angle(im))==='前视 ' && im.file);
+  camera=selected??(same>=0 ? same : Math.max(0,front));
+  current=s.images[camera];
+  $('views').replaceChildren();
+  s.images.forEach((im,n)=>{
+    const label=direction(angle(im))+'· '+im.id;
+    const tab=node('button',$('views'),label);
+    tab.title=label;
+    tab.className=n===camera?'active':'';
+    tab.setAttribute('aria-pressed',n===camera);
+    tab.onclick=()=>show(index,n);
+  });
+  const ok=Boolean(current?.file);
+  $('photo').hidden=$('original').hidden=!ok;
+  $('missing').hidden=ok;
+  $('missing').textContent=ok?'':(current?.warning||'本组没有画面');
+  if(ok) $('original').href=$('photo').src=current.file;
+  $('info').textContent=ok ? current.width+' × '+current.height+'　·　安装角 '+fmt(angle(current),1)+'°　·　'+
+    (current.warning||current.file) : '可切换相机或采样时间';
+  $('slide').value=index;
+  $('prev').disabled=index===0;
+  $('next').disabled=index===samples.length-1;
+  $('time').textContent=(index+1)+' / '+samples.length+'　'+fmt(s.scene_status.used_time,3)+' s';
+  $('time').href=s.source;
+  $('pose').textContent='位置 ('+fmt(p.pos_x,3)+', '+fmt(p.pos_y,3)+') m　　航向 '+fmt(p.ori_z)+'°　　车速 '+
+    fmt(car.speed,3)+' m/s　　回显挡位 '+(['N','D','R','P'][car.gear]||'—');
+  if(s.approach){
+    const a=s.approach;
+    $('pose').textContent+='　　'+a.phase+'　　前移 '+fmt(a.station_m)+' m　　'+(a.reason||'');
+  }
+  if(s.patrol){
+    const a=s.patrol;
+    $('pose').textContent+='　　'+a.phase+'　　沿程 '+fmt(a.progress_m)+' m　　'+(a.reason||'');
+  }
+  $('add').disabled=!ok||!zones.length;
+}
+$('slide').max=samples.length-1;
+$('slide').oninput=e=>show(+e.target.value);
+$('prev').onclick=()=>show(index-1);
+$('next').onclick=()=>show(index+1);
+$('photo').onclick=()=>{ $('large').src=current.file; $('zoom').showModal(); };
+$('close').onclick=()=>$('zoom').close();
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT'].includes(e.target.tagName)||$('zoom').open) return;
+  if(e.key==='ArrowLeft') show(index-1);
+  if(e.key==='ArrowRight') show(index+1);
+});
+function updateNotes(){
+  $('notes').replaceChildren();
+  notes.forEach((item,n)=>{
+    const row=node('li',$('notes'),item.region_id+' · '+(item.rule_code||'规则待核')+' · '+item.file+' '+item.note);
+    node('button',row,'移除').onclick=()=>{notes.splice(n,1);updateNotes();};
+  });
+  $('download').disabled=!notes.length;
+}
+$('add').onclick=()=>{
+  const s=samples[index];
+  notes.push({region_id:$('zone').value, rule_code:$('rule').value.trim()||null,
+    camera_id:current.id, used_time_s:s.scene_status.used_time,
+    sample:s.source, file:current.file, sha256:current.sha256, note:$('note').value.trim()});
+  $('rule').value=$('note').value='';
+  updateNotes();
+};
+$('download').onclick=()=>{
+  const result={scene:meta.scene,created_at:meta.created_at,review:notes};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='功能区核对_'+meta.created_at.slice(0,19).replace(/[^0-9]/g,'')+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+show(0);
+</script>
+</html>

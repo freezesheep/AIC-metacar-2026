@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停车区巡检 · 离线识别</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#182e44;font:15px/1.55 "Microsoft YaHei",sans-serif}
+main{max-width:1250px;margin:auto;padding:26px 20px 50px}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:19px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{background:white;border:1px solid #dce5ed;border-radius:14px;padding:18px;min-width:0}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:16px 0}
+a{color:#135696;text-underline-offset:4px}small,p,#stats{color:#526b81;font-size:14px}
+#stats{margin-top:6px}#warn{color:#9a4c05}#map{width:100%;display:block;margin-top:10px;border-radius:8px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #cbd9e1;border-radius:7px;padding:6px 10px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#ebf5fe;border-color:#3477b4}
+#rows{display:grid;gap:6px;margin:12px 0}#rows button{display:grid;grid-template-columns:2.6em 4.1em 4em 1fr;align-items:center;text-align:left;padding:9px;gap:5px}
+strong{font-size:17px}b{font-weight:600;color:#087663}.red{color:#b43d22}.amber{color:#94530e}
+#proof{margin-top:16px}#photo{width:100%;border-radius:8px;display:block;background:#e3eaf0}
+#zoom{display:block;width:min(100%,360px);max-height:125px;object-fit:contain;border-radius:6px;background:#edf2f7}
+#list{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;max-height:200px;overflow:auto}
+#list button{font-size:13px}#reads,#sums{font-size:14px;overflow-wrap:anywhere}
+#reads{margin:10px 0}#sums{background:#f3f7fb;padding:10px;border-radius:8px;white-space:pre-line}
+#caption{font-size:14px;margin:6px 0 12px}#proof .pair{margin-bottom:0}#fusion{margin:8px 0 12px}
+#fusion button{margin:3px 4px 3px 0;font-size:13px}#detail{min-width:0}
+@media(max-width:850px){.pair{grid-template-columns:1fr}main{padding:15px 10px}section{padding:12px}}
+@media(max-width:420px){#rows button{font-size:13px;padding:8px 5px}strong{font-size:14px}}
+</style>
+<main>
+<header><h1>停车区巡检 · 离线识别</h1><a href="detect.json">查看全部数据 ↗</a></header>
+<div id="stats"></div>
+<div class="pair">
+<section><div class="line"><h2>巡检小地图</h2><a href="detect.svg">放大地图 ↗</a></div>
+<img id="map" src="detect.svg" alt="主车实际轨迹、停车区、禁停区和估计车心"></section>
+<section><h2 id="summary"></h2>
+<div id="rows"></div><strong id="answer"></strong><p id="exclusion" hidden></p><p id="warn"></p><p>点击车辆可核对照片。区域按车心归属，违规按估计车身与禁停区、车位线的关系判定。拟报列表供复核，实际发送情况见正式轮次的 submission.json。</p></section>
+</div>
+<section id="proof" hidden>
+<div class="line"><h2 id="title"></h2><a id="raw" target="_blank" rel="noopener">查看原图 ↗</a></div>
+<p id="coord"></p>
+<div class="pair">
+<div><canvas id="photo" aria-label="原始照片和检测框"></canvas>
+<div class="line" id="caption"><span id="info"></span><label id="flipLabel"><input type="checkbox" id="flip"> 水平翻转局部</label></div>
+<canvas id="zoom" aria-label="编号区域局部放大"></canvas><div id="reads"></div></div>
+<div id="detail"><div id="sums"></div>
+<div id="fusion"></div>
+<h2>原始观测</h2><p>点击切换照片。下方保留原始 OCR 读数，超出 B-01 至 B-06 的编号和尾号均不计入复核。每个时刻最多一票，叠加图只作复核。</p>
+<div id="list"></div></div>
+</div>
+</section>
+</main>
+<script>
+const data=/*DATA*/, cars=data.markers, stats=data.stats;
+const $=id=>document.getElementById(id);
+const number=c=>c.report_id||((c.sticker||c.candidate)?(c.sticker||c.candidate)+"?":"未识别");
+const status=c=>({normal:"正常",uncertain:"待核",violation:"违规"})[c.status];
+const counts=o=>Object.entries(o).map(([k,n])=>k+" "+n).join("　")||"无";
+$("stats").textContent=stats.groups+" 组采样　"+stats.images+" 张有效图像　"+stats.unique_images+" 张不同图像　累计分析 "+stats.processing_s+" 秒"+
+  (data.retakes?"　补拍窗口 "+data.retakes.length+" 个":"");
+$("summary").textContent="静止目标 "+cars.length+" 辆　"+counts(stats.zones)+"　·　判定违规 "+stats.violation_count+" 辆";
+$("stats").textContent+="　移动观测 "+stats.geometry.moving_views+" 帧　临时目标 "+stats.geometry.transient+" 个　视觉车位 "+data.slots.length+" 个";
+$("answer").textContent=data.answer===null?"证据不足，暂不拟报":"拟报　"+(data.answer.join("、")||"空列表");
+if(data.exclusion){
+  const proof=data.exclusion;
+  $("exclusion").hidden=false;
+  $("exclusion").textContent="排除已定号的 "+counts(proof.identified)+" 后，剩余车辆 "+
+    proof.unresolved_marks.join("、")+" 均违规。由此推得 "+proof.inferred_ids.join("、")+"，单车对应关系仍待核。";
+}
+if(data.fallback){
+  $("exclusion").hidden=false;
+  $("exclusion").textContent="按违规车辆数补齐　"+data.fallback.choices.map(
+    c=>c.mark+" → "+c.code+(c.guessed?"（猜选）":"（候选匹配）")).join("　");
+}
+$("warn").textContent=data.map_warnings.join(" ");
+function add(parent, tag, text, cls=""){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+function press(parent,button){
+  for(const b of parent.children)b.setAttribute("aria-pressed",String(b===button));
+}
+function score(r){return r.text+" ("+r.score.toFixed(2)+")"}
+let active;
+function view(v,button,code){
+  press($("list"),button);active=v;
+  const img=new Image(),[x,y,w,h]=v.box;
+  $("info").textContent=v.time_s.toFixed(2)+" s · 相机 "+v.camera+" · "+v.file.split("/").pop()+" · "+w+" × "+h+" px";
+  $("raw").href=v.file;
+  $("flipLabel").hidden=v.source!=="roof";
+  $("flip").checked=v.reads.some(r=>r.mirrored && r.text===code);
+  const clipped={left:"左侧截断，仅核对尾号",right:"右侧截断，仅核对前缀",both:"文字截断，不计票"};
+  const extra=v.review_reads||[];
+  $("reads").textContent=(v.clipped?clipped[v.clipped]+"　":"")+
+    ([...v.reads,...extra].map(r=>(r.variant||(r.mirrored?"翻转":"原向"))+" "+score(r)).join("　")||"该观测未读到文字")+
+    (extra.length?"　复读仅作核对，不增加票数。":"");
+  const zoom=$("zoom"),photo=$("photo");
+  zoom.hidden=false;photo.width=zoom.width=0;
+  img.onload=()=>{
+    if(active!==v)return;
+    photo.width=img.width;photo.height=img.height;
+    const ctx=photo.getContext("2d");ctx.drawImage(img,0,0);
+    ctx.strokeStyle="#00ebd0";ctx.lineWidth=2;ctx.strokeRect(x-3,y-3,w+6,h+6);
+    function crop(){
+      zoom.width=(w+6)*6;zoom.height=(h+6)*6;
+      const z=zoom.getContext("2d");
+      if($("flip").checked){z.translate(zoom.width,0);z.scale(-1,1)}
+      z.drawImage(img,x-3,y-3,w+6,h+6,0,0,zoom.width,zoom.height);
+    }
+    $("flip").onchange=crop;crop();
+  };
+  img.onerror=()=>{if(active===v)$("info").textContent="无法打开照片，请保留本轮 frames 目录。"};
+  img.src=v.file;
+}
+function select(car,button){
+  press($("rows"),button);
+  const code=car.report_id||car.sticker||car.candidate;
+  $("proof").hidden=false;$("title").textContent=car.mark+"　"+number(car)+"　·　"+car.zone+"　·　"+status(car)+" "+car.reasons.join("、");
+  $("coord").textContent="估计车心 ("+car.center.join(", ")+") m　区域 "+(car.region_id??"待确认")+"　车身观测 "+car.sightings+" 个时刻　"+car.id_reason+
+    "　独立近景 "+car.static_times+" 次，跨度 "+car.static_span_s+" s　贴纸候选 "+car.label_times+" 个时刻"+
+    (car.clearance_m===null?"":"　估计最小净距 "+car.clearance_m.toFixed(2)+" m　车身误差带 "+car.uncertainty_m.toFixed(2)+" m");
+  $("sums").textContent="完整编号票数　"+counts(car.votes)+"\n叠加最高分　"+counts(car.stack_scores)+
+    (Object.keys(car.suffix_votes).length?"\n尾部单独识别　"+counts(car.suffix_votes):"")+
+    (code?"\n首字母及连字符　"+(car.parts[code.slice(0,2)]||0)+" 个时刻　数字及连字符　"+(car.parts[code.slice(1)]||0)+" 个时刻":"");
+  const list=$("list"),fusion=$("fusion");list.replaceChildren();fusion.replaceChildren();
+  const links=new Map(),sources=new Map();
+  const rank=v=>v.clipped?-1:Math.max(0,...[...v.reads,...(v.review_reads||[])].map(r=>(r.text===code?3:car.votes[r.text]?2:code&&r.text.endsWith(code.slice(1))?1:0)+r.score));
+  const items=car.observations.length?[...car.observations].sort((a,b)=>rank(b)-rank(a)):[{...car.views[0],reads:[],source:"car"}];
+  for(const v of items){
+    const label={door:"车门",roof:"黄牌",car:"车身"}[v.source];
+    const b=add(list,"button",label+" "+v.file.slice(7,-4));
+    b.onclick=()=>view(v,b,code);
+    if(v.source==="door"&&!links.has(v.file))links.set(v.file,b);
+    if(!sources.has(v.file))sources.set(v.file,b);
+  }
+  if(car.assignment){
+    add(fusion,"small","六车编号复核　原判定为“"+car.assignment.previous+"”");
+    for(const e of car.assignment.evidence){
+      const line=add(fusion,"div","");
+      add(line,"small","相机 "+e.camera+" · "+(e.tail?"尾号":e.files.length>1?"合读":"单帧")+" "+e.score.toFixed(3)+"　");
+      for(const f of e.files){
+        const b=e.files.length>1?links.get(f):sources.get(f);
+        if(b)add(line,"button",f.slice(7,-4)).onclick=()=>b.click();
+      }
+    }
+  }
+  const groups=[...car.fusion,...(car.review_fusion||[])].filter(g=>g.reads.some(r=>r.text===code));
+  if(groups.length){
+    add(fusion,"small","叠加识别所用的车门原图");
+    for(const g of groups){
+      const line=add(fusion,"div","");
+      add(line,"small",score(g.reads.filter(r=>r.text===code).sort((a,b)=>b.score-a.score)[0])+"　");
+      for(const f of g.files)add(line,"button",f.slice(7,-4)).onclick=()=>links.get(f).click();
+    }
+  }
+  list.firstElementChild.click();
+}
+for(const c of cars){
+  const b=add($("rows"),"button","");
+  add(b,"small",c.mark);add(b,"strong",number(c),c.report_id?"":"amber");
+  add(b,"b",c.zone,c.zone==="禁停区"?"red":c.zone==="停车区"?"":"amber");
+  add(b,"small",c.reasons.join("、")||status(c),c.status==="violation"?"red":c.status==="uncertain"?"amber":"");b.onclick=()=>select(c,b);
+}
+if(cars.length)$("rows").children[Math.max(0,cars.findIndex(c=>!c.report_id))].click();
+</script>
+</html>

@@ -1,0 +1,52 @@
+# 只提交代码和文档：忽略运行输出、日志、虚拟环境、模型权重、素材和大体积二进制
+
+# 环境与 IDE
+.venv/
+.idea/
+.config/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# 运行输出与日志
+logs/
+runs/
+captures/
+submissions/
+output/
+artifacts/
+*.log
+*.jsonl
+
+# 模型权重、依赖包与数据归档
+models/
+weights/
+vendor/
+*.onnx
+*.pt
+*.whl
+*.zip
+*.gz
+*.npz
+*.pkl
+*.pickle
+*.cache
+*.glb
+*.obj
+
+# 图片与素材（文档插图除外）
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.webp
+*.svg
+*.ico
+视觉训练素材/
+停车区违规检测_离线素材/
+
+# 保留规则中的文档插图
+!aic-figures/
+!aic-figures/*.jpeg

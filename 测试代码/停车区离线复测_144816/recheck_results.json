@@ -1,0 +1,244 @@
+[
+  {
+    "run": "20261222_144816_716331",
+    "scene": "sub-vla_IllegalParkingDetection_03-1",
+    "raw_sha256": "a3f4c29368bce25fbd7375f9d7438dc43ea14a38ab3e9e2f3da344e024c211ba",
+    "replay_s": 44.38,
+    "photos": 3096,
+    "saved_sent": [
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-05"
+    ],
+    "answer": [
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-05"
+    ],
+    "exclusion": {
+      "identified": {
+        "T01": "B-01",
+        "T02": "B-04",
+        "T04": "B-06",
+        "T05": "B-05",
+        "T06": "B-02"
+      },
+      "direct_ids": [
+        "B-02",
+        "B-04",
+        "B-05"
+      ],
+      "unresolved_marks": [
+        "T03"
+      ],
+      "inferred_ids": [
+        "B-03"
+      ]
+    },
+    "fallback": null,
+    "located": 6,
+    "confirmed": 5,
+    "violations": 4,
+    "cars": [
+      {
+        "mark": "T01",
+        "center": [
+          12.04,
+          0.17
+        ],
+        "report_id": "B-01",
+        "id_reason": "6 个独立时刻完整读数一致",
+        "status": "normal",
+        "reasons": []
+      },
+      {
+        "mark": "T02",
+        "center": [
+          12.97,
+          9.06
+        ],
+        "report_id": "B-04",
+        "id_reason": "5 个独立时刻完整读数一致",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T03",
+        "center": [
+          15.03,
+          24.73
+        ],
+        "report_id": null,
+        "id_reason": "缺少唯一的完整编号",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T04",
+        "center": [
+          40.01,
+          -0.15
+        ],
+        "report_id": "B-06",
+        "id_reason": "5 个独立时刻完整读数一致",
+        "status": "uncertain",
+        "reasons": [
+          "临近车位线"
+        ]
+      },
+      {
+        "mark": "T05",
+        "center": [
+          40.19,
+          14.32
+        ],
+        "report_id": "B-05",
+        "id_reason": "2 个独立时刻完整读数一致",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T06",
+        "center": [
+          40.53,
+          32.88
+        ],
+        "report_id": "B-02",
+        "id_reason": "7 个独立时刻完整读数一致",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "20261220_190801_973128",
+    "scene": "sub-vla_IllegalParkingDetection_ais2026_fusai_bk-1",
+    "raw_sha256": "424d9fdbee3efb991dc2b0a4579ed29da6a001a2d26ef2e6e838a3e2f60420d8",
+    "replay_s": 25.57,
+    "photos": 2848,
+    "saved_sent": [
+      "B-01",
+      "B-06"
+    ],
+    "answer": [
+      "B-01",
+      "B-03",
+      "B-05",
+      "B-06"
+    ],
+    "exclusion": {
+      "identified": {
+        "T01": "B-06",
+        "T02": "B-04",
+        "T06": "B-02"
+      },
+      "direct_ids": [
+        "B-06"
+      ],
+      "unresolved_marks": [
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "inferred_ids": [
+        "B-01",
+        "B-03",
+        "B-05"
+      ]
+    },
+    "fallback": null,
+    "located": 6,
+    "confirmed": 3,
+    "violations": 4,
+    "cars": [
+      {
+        "mark": "T01",
+        "center": [
+          9.91,
+          25.42
+        ],
+        "report_id": "B-06",
+        "id_reason": "7 个独立时刻完整读数一致",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T02",
+        "center": [
+          12.2,
+          0.16
+        ],
+        "report_id": "B-04",
+        "id_reason": "9 个独立时刻完整读数一致",
+        "status": "uncertain",
+        "reasons": [
+          "临近车位线"
+        ]
+      },
+      {
+        "mark": "T03",
+        "center": [
+          24.99,
+          21.74
+        ],
+        "report_id": null,
+        "id_reason": "缺少唯一的完整编号",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T04",
+        "center": [
+          24.99,
+          31.67
+        ],
+        "report_id": null,
+        "id_reason": "缺少唯一的完整编号",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T05",
+        "center": [
+          26.77,
+          10.15
+        ],
+        "report_id": null,
+        "id_reason": "缺少唯一的完整编号",
+        "status": "violation",
+        "reasons": [
+          "占用禁停区"
+        ]
+      },
+      {
+        "mark": "T06",
+        "center": [
+          39.9,
+          -0.04
+        ],
+        "report_id": "B-02",
+        "id_reason": "5 个独立时刻完整读数一致",
+        "status": "uncertain",
+        "reasons": [
+          "临近车位线"
+        ]
+      }
+    ]
+  }
+]

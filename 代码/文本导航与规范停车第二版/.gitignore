@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+examples/
+surveys/
+runs/*
+!runs/.gitkeep
+captures/*
+!captures/.gitkeep
+logs/*
+!logs/.gitkeep

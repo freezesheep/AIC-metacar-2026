@@ -1,0 +1,272 @@
+{
+  "pose_gnss": {
+    "pos_x": -13.0,
+    "pos_y": -3.0,
+    "pos_z": 0.0,
+    "vel_x": 0.0,
+    "vel_y": 0.0,
+    "vel_z": 0.0,
+    "ori_x": 0.0,
+    "ori_y": 0.0,
+    "ori_z": -14.0
+  },
+  "main_vehicle": {
+    "id": 1,
+    "speed": 0.0,
+    "gear": 3,
+    "throttle": 0.0,
+    "brake": 0.0,
+    "steering": 0.0,
+    "length": 4.8,
+    "width": 2.1,
+    "height": 1.6,
+    "left_blinker_on": false,
+    "right_blinker_on": false,
+    "hazard_lights_on": false,
+    "brake_lights_on": false,
+    "headlights_on": false
+  },
+  "sensor": {
+    "ego_rgb_cams": [
+      {
+        "id": "前视 / CAM-01",
+        "position": {
+          "x": 1.2,
+          "y": 0.0,
+          "z": 1.5
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 0.0
+        },
+        "fov": 90.0,
+        "intrinsic_matrix": [
+          480.0,
+          0.0,
+          480.0,
+          0.0,
+          480.0,
+          270.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 960,
+        "image_height": 540
+      },
+      {
+        "id": "右视 / CAM-02",
+        "position": {
+          "x": 1.2,
+          "y": 0.0,
+          "z": 1.5
+        },
+        "orientation": {
+          "ori_x": 0.0,
+          "ori_y": 0.0,
+          "ori_z": 90.0
+        },
+        "fov": 90.0,
+        "intrinsic_matrix": [
+          480.0,
+          0.0,
+          480.0,
+          0.0,
+          480.0,
+          270.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_width": 960,
+        "image_height": 540
+      }
+    ]
+  },
+  "obstacles": [
+    {
+      "id": 100,
+      "type": 30,
+      "pos_x": -15.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 101,
+      "type": 30,
+      "pos_x": -12.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 102,
+      "type": 30,
+      "pos_x": -9.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 103,
+      "type": 30,
+      "pos_x": -6.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 104,
+      "type": 30,
+      "pos_x": -3.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 105,
+      "type": 30,
+      "pos_x": 0.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 106,
+      "type": 30,
+      "pos_x": 3.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 5.5,
+      "width": 2.65,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 200,
+      "type": 6,
+      "pos_x": -9.0,
+      "pos_y": -19.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 90.0,
+      "length": 4.8,
+      "width": 2.15,
+      "height": 1.0,
+      "extra_info": null
+    },
+    {
+      "id": 201,
+      "type": 6,
+      "pos_x": 7.5,
+      "pos_y": 1.0,
+      "pos_z": 0.0,
+      "vel_x": 0.0,
+      "vel_y": 0.0,
+      "vel_z": 0.0,
+      "ori_x": 0.0,
+      "ori_y": 0.0,
+      "ori_z": 0.0,
+      "length": 4.8,
+      "width": 2.15,
+      "height": 1.0,
+      "extra_info": null
+    }
+  ],
+  "scene_status": {
+    "sub_scene_name": "模拟场景 · 文本导航与规范停车",
+    "used_time": 3.5,
+    "time_limit": 100.0,
+    "end_point": null
+  },
+  "command": {
+    "throttle": 0.0,
+    "brake": 0.0,
+    "steering": 0.0,
+    "gear": 3,
+    "left_blinker_on": false,
+    "right_blinker_on": false,
+    "hazard_lights_on": false,
+    "headlights_on": false
+  },
+  "images": [
+    {
+      "id": "前视 / CAM-01",
+      "file": "frames/00007_00.png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "右视 / CAM-02",
+      "file": "frames/00007_01.png",
+      "width": 960,
+      "height": 540
+    }
+  ]
+}

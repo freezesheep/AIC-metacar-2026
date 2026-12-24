@@ -1,0 +1,8 @@
+# Python 3.12 · 功能区采集、低速读牌和巡检识别
+metacar==0.4.0
+numpy==2.5.5
+opencv-python==5.1.0.95
+rapidocr==3.9.2
+onnxruntime==1.32.0
+# 合成中文规则牌的离线测试
+Pillow==13.0.0

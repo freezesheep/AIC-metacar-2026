@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLA 场景回放</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#152d43;background:#f3f6f9;font:14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;--ink:#102e47;--muted:#587084;--line:#d7e1ea;--green:#08796a}
+body{margin:0}header{background:#102d46;color:white}main,.bar{max-width:1640px;margin:auto;padding:20px 3%}
+.bar,.row,.controls,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row{justify-content:space-between}.brand{font-weight:bold;letter-spacing:1px}
+.brand span{font-weight:400;color:#abc8dd;margin-left:18px}
+header a{color:#d7e4ee;font-size:13px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:24px;line-height:1.5}h2{font-size:16px}
+small,.meta,.note{color:var(--muted);font-size:13px}.meta{margin-top:4px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.controls{padding:12px 16px;margin:18px 0 14px;font-variant-numeric:tabular-nums}
+button,select{color:inherit;font:inherit;cursor:pointer;background:white;border:1px solid #c9d7e1;border-radius:6px;padding:5px 10px}
+button:hover{background:#edf4f5}button:disabled{opacity:.45;cursor:default}
+#play{background:var(--green);color:white;min-width:79px;border-color:var(--green)}
+input{flex:1;min-width:100px;accent-color:var(--green);cursor:pointer}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.split>*{min-width:0}.head{padding:12px 16px;border-bottom:1px solid var(--line);min-height:59px}
+#map,.photo{overflow:hidden;position:relative;background:#f5f8fa;display:flex;align-items:center;justify-content:center;aspect-ratio:1080/670}
+#map svg{width:100%;height:100%;cursor:grab;touch-action:none}
+#map svg:active{cursor:grabbing}.legend{padding:11px 16px;font-size:12px;color:#3e566b}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.photo{background:#142b40;color:#c1d2e1;aspect-ratio:16/9}
+.photo img{display:block;width:100%;height:100%;object-fit:contain}
+.photo a{display:contents;cursor:zoom-in}
+[hidden]{display:none!important}#cams{max-width:64%}#frame-info{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#thumbs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}#thumbs button{padding:3px;max-width:142px;min-width:75px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#thumbs img{display:block;object-fit:cover;width:100%;height:48px;border-radius:4px;margin-bottom:2px}
+#thumbs .selected{border:2px solid var(--green);color:var(--green);background:#e8f5f1}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);padding:15px 0;margin:14px 0}
+.stats div{padding:0 16px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font-size:16px;font-variant-numeric:tabular-nums;margin-top:4px}
+#issues{background:#fff6df;padding:10px 16px;margin:12px 0;color:#80500c;border:1px solid #edcf94;border-radius:8px}
+details>summary{cursor:pointer;font-weight:bold;padding:12px 16px}details+details{border-top:1px solid var(--line)}
+.scroll{overflow:auto;max-height:340px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{padding:8px 16px;white-space:nowrap;border-top:1px solid #e3ebf0}
+th{background:#edf4f8;position:sticky;top:0}tr:hover td{background:#f5f9fb}pre{margin:0;padding:0 16px 14px;color:#2c4a61;overflow:auto}
+.note{margin:14px 0 22px}#time{min-width:75px}#count{min-width:58px}
+.task{padding:14px 16px;margin:0 0 14px;border-left:4px solid var(--green)}
+.task h2{font-size:15px;color:var(--green)}#instruction{font-size:17px;font-weight:600;margin:6px 0 10px;overflow-wrap:anywhere}
+#phrases{display:flex;flex-wrap:wrap;gap:10px 32px}#phrases small{margin-right:9px}
+#line-boxes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#readout{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:0 16px 12px;color:var(--green);font-size:13px;flex-wrap:wrap}
+#draw{vertical-align:middle;min-width:0;margin:0 4px 2px 0}
+.route-info{border-top:1px solid var(--line);padding:12px 16px;background:#f7fbff}
+.route-info strong{color:#244968}.route-info p{margin:7px 0;line-height:1.75}
+.route-info small{display:block;margin-bottom:8px}.route-info .tools{gap:16px}
+#survey{padding:12px 16px;margin-bottom:16px}#survey .row{margin-bottom:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair img{display:block;width:100%;height:auto;margin-top:5px;border-radius:5px}
+#survey-status{padding:6px 0;font-size:14px}
+#plaques{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#plaques>div{background:#f3f7fb;padding:10px 14px;border-radius:8px;flex:1 1 222px}
+#plaques button{margin:6px 5px 0 0;font-size:12px;padding:3px 7px}
+#plaques b{color:#0b655b}
+@media(max-width:950px){.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:12px}.brand span{display:none}input{order:9;flex-basis:100%}}
+</style>
+<header><div class="bar"><div class="brand">VLA　场景回放<span>文本导航与规范停车</span></div>
+<nav class="tools"><a href="map.svg" target="_blank">俯视图 SVG ↗</a><a href="static.json" target="_blank">场景数据 ↗</a><a href="controls.csv" id="csv" download hidden>控制记录 ↓</a><a href="summary.json" target="_blank">采集摘要 ↗</a></nav></div></header>
+<main>
+<div class="row"><div><h1 id="scene"></h1><p class="meta" id="source"></p></div><span id="inventory"></span></div>
+<div class="card controls"><button id="play">播放</button><button id="prev" aria-label="上一帧">◀</button>
+<span id="count"></span><button id="next" aria-label="下一帧">▶</button>
+<input type="range" value="0" min="0" step="1" id="seek" aria-label="采样帧">
+<b id="time"></b><select id="rate" aria-label="播放速度"><option value="0.25">0.25 倍</option><option value="0.5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select>
+<a id="data" target="_blank">本帧 JSON ↗</a></div>
+<div id="issues" hidden></div>
+<section id="survey" hidden class="card">
+<div class="row"><h2>动态测绘 · 同步侧视</h2>
+<div class="tools"><a href="views.csv" download>画面与定位 ↓</a>
+<a href="telemetry_checked.csv" download>逐帧车况及加速度 ↓</a><a href="objects.csv" download>障碍物 ↓</a>
+<a href="survey.json" target="_blank">测绘摘要 ↗</a></div></div>
+<div id="survey-status"></div>
+<div class="pair">
+<div>左侧相机 <small id="left-id"></small><a id="left-link" target="_blank"><img id="left-image" alt="左侧相机缺帧"></a></div>
+<div>右侧相机 <small id="right-id"></small><a id="right-link" target="_blank"><img id="right-image" alt="右侧相机缺帧"></a></div>
+</div><div class="meta" id="survey-note"></div>
+<div id="plaques"></div><div id="plaque-note" class="meta"></div></section>
+<section class="task card" id="task" hidden>
+<div class="row"><h2 id="decision"></h2><a href="ocr.json" target="_blank">逐帧识别记录 ↗</a></div>
+<p id="instruction"></p><div id="phrases"></div>
+</section>
+<div class="split">
+<section class="card">
+<div class="row head"><h2>园区俯视图</h2><div class="tools"><button id="out" aria-label="缩小">−</button><button id="fit">复位</button><button id="in" aria-label="放大">＋</button></div></div>
+<div id="map"><!--SITE--></div>
+<div id="route-info" class="route-info" hidden>
+<div class="row"><strong>离线试算 · 门口及净空待确认</strong><select id="order" aria-label="面向楼体时的单元顺序"></select></div>
+<p id="route-text"></p><small id="route-note"></small>
+<div class="tools"><a href="route.png" target="_blank">路线图 ↗</a><a href="route.csv" download>轨迹 CSV ↓</a><a href="plan.json" target="_blank">推算依据 ↗</a></div>
+</div>
+<div class="legend"><span><i style="--c:#ff9830"></i>主车</span><span><i style="--c:#abc6e8"></i>建筑</span><span><i style="--c:#a2e1cc"></i>停车区</span><span><i style="--c:#ca5142"></i>禁停区</span><span><i style="--c:#8763c1"></i>功能区</span><span><i style="--c:#05836d"></i>车位框</span><span><i style="--c:#526479"></i>其他障碍物</span></div>
+</section>
+<section class="card">
+<div class="row head"><h2>相机画面</h2><select id="cams" aria-label="相机编号"></select></div>
+<div class="photo"><span id="missing"></span><a id="original" target="_blank"><img id="image" alt="当前相机原图"></a><svg id="line-boxes" aria-hidden="true"></svg></div>
+<div id="frame-info"><small id="resolution"></small><a id="open" target="_blank">查看原图 ↗</a></div>
+<div id="readout" hidden><span id="seen"></span><label><input id="draw" type="checkbox" checked>显示文字框</label></div>
+<div id="thumbs"></div>
+</section>
+</div>
+<div class="card stats" id="stats"></div>
+<div class="card">
+<details><summary>主车与采样记录</summary><div id="vehicle" class="scroll"></div></details>
+<details open><summary>建筑物与停车区域</summary><div id="areas" class="scroll"></div></details>
+<details><summary>本帧障碍物与车位</summary><div id="objects" class="scroll"></div></details>
+<details><summary>本帧相机标定</summary><pre id="sensor"></pre></details>
+</div>
+<p class="note">按 ← 或 → 切换采样帧。滚轮缩放地图，按住拖动，悬停可查看对象位置。图形按平台位置、尺寸和朝向绘制，空白处表示没有观测数据。建筑位置与入口的关系、车位占用情况仍需核对实景。</p>
+</main>
+<script id="payload" type="application/json"><!--DATA--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), {meta,summary,samples,regionNames,recognition,plan,projection,surveyResult}=JSON.parse($('payload').textContent);
+const {buildings,regions}=meta.vla_extension, num=(n,k=2)=>Number.isFinite(n)?n.toFixed(k):'—';
+const pos=o=>[o.pos_x,o.pos_y].map(x=>num(x)).join(', '), dims=o=>num(o.length)+' × '+num(o.width);
+$('scene').textContent=meta.scene || 'VLA 采样';
+$('source').textContent=meta.created_at.replace('T',' ')+'　·　MetaCar '+meta.metacar+'　·　'+samples.length+' 组样本　'+summary.images+' 张图';
+$('csv').hidden=!summary.has_controls;
+$('inventory').textContent='建筑 '+buildings.length+'　区域 '+regions.length+'　车位 '+summary.slots+'　车辆 '+summary.vehicles;
+if(summary.warnings.length){$('issues').hidden=false;$('issues').textContent=summary.warnings[0]+(summary.warnings.length>1?'　共 '+summary.warnings.length+' 条提示，详情见采集摘要。':'')}
+function table(id,rows){
+ const el=$(id);el.replaceChildren();
+ if(!rows.length){el.textContent='　该帧无记录';return}
+ const t=document.createElement('table'),head=t.createTHead().insertRow(),body=t.createTBody();
+ for(const title of ['类别','编号','名称或附加信息','X, Y (m)','Z (m)','长 × 宽 (m)','ori_z (°)']){
+  const th=document.createElement('th');th.textContent=title;head.append(th)
+ }
+ for(const [kind,obj] of rows){
+  const row=body.insertRow();
+  for(const value of [kind,obj.id,obj.name||obj.extra_info||'—',pos(obj),num(obj.pos_z),dims(obj),num(obj.ori_z,1)]) row.insertCell().textContent=value;
+ }
+ el.append(t)
+}
+table('areas',[...buildings.map(o=>['建筑',o]),...regions.map(o=>[regionNames[o.type],o])]);
+let index=0,cam='',timer=null;
+if(recognition){
+ $('task').hidden=false;
+ const task=recognition.instruction;
+ if(task){
+  $('decision').textContent='本轮任务牌 · 仿真 '+num(recognition.confirmed_at_s,3)+' s 多帧确认';
+  $('instruction').textContent=task.ocr_text;
+  for(const [key,value] of [['时间',task.time_phrase],['地点',task.location_phrase],['行为',task.action_phrase]]){
+   const box=document.createElement('span'),label=document.createElement('small');
+   label.textContent=key;box.append(label,document.createTextNode(value));$('phrases').append(box)
+  }
+ }else{
+  $('decision').textContent=recognition.decision==='conflict'?'本轮有多条冲突指令':'本轮未确认完整的任务牌';
+ }
+}
+function showReading(pic){
+ const layer=$('line-boxes');layer.replaceChildren();
+ if(surveyResult){
+  const boxes=surveyResult.plaque_estimates.flatMap(m=>m.stroke_evidence.filter(e=>e.image===pic?.file));
+  $('readout').hidden=!boxes.length;
+  if(!boxes.length)return;
+  $('seen').textContent='中央单元数字笔画候选框 · 请对照原图';
+  if(!$('draw').checked)return;
+  layer.setAttribute('viewBox','0 0 '+pic.width+' '+pic.height);
+  for(const e of boxes){
+   const [x,y,w,h]=e.box,rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+   for(const [key,value] of Object.entries({x:x-2,y:y-2,width:w+4,height:h+4,fill:'none',stroke:'#00ffdc','stroke-width':1.5}))rect.setAttribute(key,value);
+   layer.append(rect)
+  }
+  return
+ }
+ if(!recognition)return;
+ const reading=recognition.images[pic?.file];
+ $('readout').hidden=false;
+ $('draw').disabled=!reading?.instruction;
+ if(!reading?.instruction){
+  $('seen').textContent=reading?'本帧未识别出完整指令':'本帧没有有效图片';
+  return
+ }
+ $('seen').textContent='本帧已读出指令　最低行置信度 '+num(reading.score*100,2)+'%';
+ if(!$('draw').checked)return;
+ layer.setAttribute('viewBox','0 0 '+pic.width+' '+pic.height);
+ for(const row of reading.lines){
+  const box=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  box.setAttribute('points',row.box.map(p=>p.join(',')).join(' '));
+  box.setAttribute('stroke','#00f2e7');box.setAttribute('stroke-width','1.5');
+  box.setAttribute('fill','none');layer.append(box)
+ }
+}
+$('draw').onchange=()=>photo();
+function cameraName(pic){
+ const angle=samples[index].sensor.ego_rgb_cams.find(c=>c.id===pic.id)?.orientation?.ori_z;
+ if(!Number.isFinite(angle))return pic.id;
+ const turn=Math.round(angle/90);
+ const label=Math.abs(angle-90*turn)<1 ? ['前视','右视','后视','左视'][((turn%4)+4)%4] : num(angle,1)+'°';
+ return pic.id+' · '+label
+}
+function photo(){
+ const frame=samples[index],pics=frame.images;
+ if(!pics.some(p=>p.id===cam)) cam=(pics.find(p=>p.file)||pics[0])?.id||'';
+ $('cams').replaceChildren(...pics.map(p=>new Option(cameraName(p),p.id,false,p.id===cam)));
+ $('cams').disabled=!pics.length;
+ const pic=pics.find(p=>p.id===cam),ok=!!pic?.file;
+ showReading(pic);
+ $('missing').textContent=ok?'':(pic?.warning||'无相机画面');
+ $('original').hidden=$('open').hidden=!ok;
+ if(ok){$('open').href=$('original').href=$('image').src=pic.file}
+ else $('image').removeAttribute('src');
+ $('resolution').textContent=ok?pic.width+' × '+pic.height+' px　'+(pic.warning||'PNG'):'未保存图像';
+ $('thumbs').replaceChildren();
+ if(pics.length>1) for(const p of pics){
+  const b=document.createElement('button');b.title=cameraName(p);
+  if(p.file){const im=new Image();im.src=p.file;im.alt='';b.append(im)}
+  b.append(document.createTextNode(cameraName(p)));if(p.id===cam)b.className='selected';
+  b.onclick=()=>{cam=p.id;photo()};$('thumbs').append(b)
+ }
+}
+function show(i){
+ index=Math.min(samples.length-1,Math.max(0,i));const s=samples[index],p=s.pose_gnss;
+ $('prev').disabled=index===0;$('next').disabled=index===samples.length-1;
+ $('count').textContent=(index+1)+' / '+samples.length;
+ $('time').textContent=num(s.scene_status.used_time)+' s';
+ $('data').href=s.source;$('seek').value=index;$('live').innerHTML=s.layer;
+ if(meta.mode==='survey'){
+  $('survey').hidden=false;
+  for(const dir of ['left','right']){
+   const id=meta.survey.cameras[dir],pic=s.images.find(q=>q.id===id),el=$(dir+'-image'),link=$(dir+'-link');
+   $(dir+'-id').textContent='#'+id;
+   if(pic?.file){link.href=el.src=pic.file}else{el.removeAttribute('src');link.removeAttribute('href')}
+  }
+  const [sx,sy]=meta.survey.start_xy,a=-meta.survey.heading_deg*Math.PI/180;
+  const d=(p.pos_x-sx)*Math.cos(a)+(p.pos_y-sy)*Math.sin(a);
+  $('survey-status').textContent='仿真 '+num(s.scene_status.used_time,3)+' s　前移 '+num(d)+' m　位置 '+pos(p)+' m　航向 '+num(p.ori_z,2)+'°　车速 '+num(s.main_vehicle.speed*3.6)+' km/h';
+  $('survey-note').textContent='本轮结束原因　'+(summary.recording.reason||'未记录')+'　·　点击画面打开原图。下方可核对前视和平台障碍物。'
+ }
+ $('stats').replaceChildren();
+ for(const [key,value] of [['主车坐标 X, Y (m)',pos(p)],['航向 ori_z',num(p.ori_z,1)+'°'],['带方向车速',num(s.main_vehicle.speed,3)+' m/s'],['挡位指令 / 回显',s.request+' / '+s.gear],['油门 / 制动指令',num(s.command.throttle,3)+' / '+num(s.command.brake,3)]]){
+  const box=document.createElement('div'),label=document.createElement('small'),text=document.createElement('b');label.textContent=key;text.textContent=value;box.append(label,text);$('stats').append(box)
+ }
+ table('objects',s.obstacles.map(o=>[o.kind||'主车回显',o]));
+ $('sensor').textContent=JSON.stringify(s.sensor.ego_rgb_cams,null,2);photo()
+ const car=s.main_vehicle,rec=summary.recording;
+ const values=[
+  ['主车 ID',car.id],['长 × 宽 × 高 (m)',dims(car)+' × '+num(car.height)],['本帧制动回显',num(car.brake,3)],
+  ['平台时限 (s)',num(s.scene_status.time_limit,1)],['窗口内接收帧数',rec.received??'—'],
+  ['首次请求 P 挡 (s)',num(rec.park_request_s,3)],['首次回显 P 挡 (s)',num(rec.park_echo_s,3)],
+  ['车速绝对值峰值 (m/s)',num(summary.max_speed_mps,3)],['距起点最大平面位移 (m)',num(summary.max_drift_m,3)],
+  ['车速与位移来源',summary.motion_source==='controls.csv'?'逐帧控制记录':'相机采样点']
+ ];
+ const detail=document.createElement('table');
+ for(const [key,value] of values){const row=detail.insertRow();row.insertCell().textContent=key;row.insertCell().textContent=value}
+ $('vehicle').replaceChildren(detail)
+}
+function pause(){clearTimeout(timer);timer=null;$('play').textContent='播放'}
+function step(){
+ if(index>=samples.length-1){pause();return}
+ const delta=samples[index+1].scene_status.used_time-samples[index].scene_status.used_time;
+ timer=setTimeout(()=>{show(index+1);step()},Math.max(20,1000*delta/Number($('rate').value)))
+}
+function jump(i){pause();show(i)}
+$('seek').max=samples.length-1;$('seek').oninput=e=>jump(+e.target.value);
+$('play').disabled=samples.length<2;
+$('play').onclick=()=>{if(timer!==null){pause();return}if(index===samples.length-1)show(0);$('play').textContent='暂停';step()};
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);
+$('cams').onchange=e=>{cam=e.target.value;photo()};
+document.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')jump(index+1);if(e.key==='ArrowLeft')jump(index-1)};
+const svg=document.querySelector('#map svg'),v=svg.viewBox.baseVal,base=[v.x,v.y,v.width,v.height];
+if(meta.mode==='survey'){
+ const [x,y,k]=projection,line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+ line.setAttribute('points',samples.map(s=>s.pose_gnss).filter(p=>Number.isFinite(p.pos_x)&&Number.isFinite(p.pos_y)).map(p=>[x+k*p.pos_x,y-k*p.pos_y].join(',')).join(' '));
+ line.setAttribute('fill','none');line.setAttribute('stroke','#0f8473');line.setAttribute('stroke-width',3);
+ svg.insertBefore(line,$('live'))
+ const marks=surveyResult?.plaque_estimates||[];
+ if(marks.length)$('plaque-note').textContent='图中黄点为门牌中心的平面估计，绿线为实测轨迹。单元号按正面小牌的横笔画推断，点击帧号可核对前视原图。';
+ for(const mark of marks){
+  const [mx,my]=mark.plaque_xy, est='('+num(mx)+', '+num(my)+') m';
+  const pin=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  for(const [a,b] of Object.entries({cx:x+k*mx,cy:y-k*my,r:6,fill:'#f7be3e',stroke:'#7e500b','stroke-width':1.8}))pin.setAttribute(a,b);
+  const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=mark.building+' 门牌 '+est;
+  pin.append(title);svg.append(pin);
+  const card=document.createElement('div'),headline=document.createElement('b'),detail=document.createElement('div');
+  headline.textContent=mark.building+' · '+(mark.inferred_unit?'推测'+(mark.inferred_unit===1?'一':'二')+'单元':'编号待核实');
+  detail.textContent=est+'　'+mark.paired_frames+' 组配对';
+  card.append(headline,detail);
+  for(const evidence of mark.stroke_evidence){
+   const i=samples.findIndex(q=>q.source===evidence.sample);
+   if(i<0)continue;
+   const button=document.createElement('button');
+   button.textContent='第 '+(i+1)+' 帧';
+   button.onclick=()=>{cam=meta.survey.cameras.front;jump(i);$('image').scrollIntoView({block:'center'})};
+   card.append(button)
+  }
+  $('plaques').append(card)
+ }
+}
+if(plan?.routes?.length){
+ const [ox,oy,scale]=projection;
+ const xy=([x,y])=>[ox+scale*x,oy-scale*y], point=p=>'('+p.map(x=>num(x,2)).join(', ')+')';
+ const ns='http://www.w3.org/2000/svg';
+ const layer=document.createElementNS(ns,'g');
+ svg.append(layer);
+ function shape(tag,attrs,description){
+  const el=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  const title=document.createElementNS(ns,'title');title.textContent=description;
+  el.append(title);layer.append(el)
+ }
+ function route(index){
+  layer.replaceChildren();
+  if(index<0){$('route-text').textContent='仅显示原始采样地图';$('route-note').textContent='';return}
+  const r=plan.routes[index],color=r.order==='left_first'?'#006f83':'#a14421';
+  const [u,w]=xy(r.endpoint),half=scale*plan.target_size_m/2;
+  shape('rect',{x:u-half,y:w-half,width:2*half,height:2*half,fill:color,'fill-opacity':.08,stroke:color,'stroke-dasharray':'4 3'},'8 m × 8 m 尺度示意，评分区中心未知');
+  shape('polyline',{points:r.polyline.map(p=>xy(p).join(',')).join(' '),stroke:color,fill:'none','stroke-width':3.8,'stroke-dasharray':'9 5'},'候选路线，通行条件待复核');
+  function pin(p,radius,fill,stroke,label){
+   const [cx,cy]=xy(p);shape('circle',{cx,cy,r:radius,stroke,fill,'stroke-width':2},label+' '+point(p))
+  }
+  for(const marker of plan.marker_fit.markers) pin(marker.projection,3,'#ffc248','#987116','前排小黄牌推算位置');
+  pin(r.door,4.5,'white',color,'门口估计');
+  pin(r.endpoint,5.5,color,'white','停车候选');
+  if(r.sign_review)pin(r.sign_review.xy,5,'#ffc248','#805718','靠近后复核单元编号');
+  if(plan.ground_review_xy)pin(plan.ground_review_xy,5,'#ffc248','#805718','继续采集前方地面');
+  $('route-text').textContent='门口估计 '+point(r.door)+' m　停车候选 '+point(r.endpoint)+' m　路长 '+num(r.length_m,2)+' m　已知物体净空下界 '+num(r.known_clearance_lower_bound_m,2)+' m';
+  $('route-note').textContent=(r.occluded_by.length?'起点视线受'+r.occluded_by.join('、')+'遮挡。':'')+'虚线为假设路线，实心终点为停车候选，方框仅示意 8 m × 8 m。沿途黄点提示复核地面和门牌。';
+ }
+ $('route-info').hidden=false;
+ plan.routes.forEach((r,i)=>$('order').append(new Option(r.order==='left_first'?'默认 · 左一右二':'对照 · 左二右一',String(i))));
+ $('order').append(new Option('隐藏路线','-1'));
+ $('order').onchange=e=>route(+e.target.value);
+ route(0)
+}
+function zoom(f,rx=.5,ry=.5){
+ if(v.width*f<base[2]/30||v.width*f>base[2]*1.6)return;
+ v.x+=v.width*(1-f)*rx;v.y+=v.height*(1-f)*ry;v.width*=f;v.height*=f
+}
+$('in').onclick=()=>zoom(.8);$('out').onclick=()=>zoom(1.25);
+$('fit').onclick=()=>svg.setAttribute('viewBox',base.join(' '));
+svg.addEventListener('wheel',e=>{e.preventDefault();const b=svg.getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,(e.clientX-b.x)/b.width,(e.clientY-b.y)/b.height)},{passive:false});
+let drag=null;
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,v.x,v.y]};
+svg.onpointermove=e=>{if(!drag)return;const r=v.width/svg.clientWidth;v.x=drag[2]+(drag[0]-e.clientX)*r;v.y=drag[3]+(drag[1]-e.clientY)*r};
+svg.onlostpointercapture=()=>{drag=null};
+// 开场第一帧可能尚未加载指示牌。保留原始首帧，默认预览约半秒后的画面。
+const preset=Number(new URLSearchParams(location.hash.slice(1)).get('frame'));
+const firstSign=samples.findIndex(s=>s.images.some(p=>recognition?.images[p.file]?.instruction));
+const preview=firstSign>=0?firstSign:samples.findIndex(s=>s.scene_status.used_time-meta.start_s>=.49&&s.images.some(p=>p.file));
+if(firstSign>=0)cam=samples[firstSign].images.find(p=>recognition.images[p.file]?.instruction).id;
+show(Number.isInteger(preset)&&preset>0 ? preset-1 : Math.max(0,preview));
+</script>
+</html>
