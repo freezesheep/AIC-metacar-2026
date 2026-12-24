@@ -35,6 +35,8 @@ $py = "D:/AiC-parking-v2-runtime/.venv/Scripts/python.exe"
 - `<时间戳>.submission.json` 的 `capture` 记录目录、存图数、跳过组数和错误信息。`dropped_samples` 包含主动限流的 `throttled_samples`。队列满时跳过当组存档，空间低于 2 GiB 或写盘出错时停用本轮存图，保留已有文件。手动强停进程可能没有生成索引，已保存的照片和样本仍可读取。
 - 可用 `--capture-root D:/AiC-parking-photos` 更换保存位置，或用 `--no-images` 关闭本次存图。历史场次不会被自动删除。
 
+历史批次的 `output/` 原图和预览图已清理，只保留 HTML 报告、JSON/JSONL 数据和本文中的预览图；重新运行会在新的时间戳目录生成原图。
+
 打开[巡检闭环回放](output/patrol/index.html)查看完整路线、实时引导、车辆速度和加速度。可以跳转到改道时刻和峰值，最后一个场景演示挂 P 后发现来车、重新挂 D 脱离并再次驻车。详见[巡检使用说明与离线验证](patrol/README.md)。
 
 打开 [后车追近时转移停车位置](output/sim_park_rear/index.html) 看合成闭环演示，或从 [20:21 第 113 帧](output/20261223_202145_411948/planning/index.html#113) 查看历史迎面车风险。页面支持逐帧切换和未来时间推演。详见[时空规划说明及测试报告](planning/README.md)。
@@ -48,6 +50,8 @@ $py = "D:/AiC-parking-v2-runtime/.venv/Scripts/python.exe"
 ## 启动
 
 在第二版目录直接运行 [main.py](main.py)，默认使用自带的 23 组照片，输出到 [output/demo](output/demo)。本机建议用已有训练解释器运行 GPU 版。项目原有解释器走 CPU 路径，两者使用相同的预处理、检测解码和时序融合。运行时无需联网。
+
+模型权重（`weights/`、`models/`）、自带示例照片（`demo/`）、测试集（`audit/`）和训练资料（`artifacts/`、`surface/`）保存在本机，不随 Git 提交。训练数据集 `dataset/` 已清理，复训前按[训练说明](训练说明.md)重建；正常推理和运行无需该目录。
 
 ```powershell
 $gpu = "D:/AiC-parking-v2-training/.venv/Scripts/python.exe"

@@ -1,6 +1,6 @@
 # AiC 代码目录
 
-本仓库包含五个 Python 工程。在各自的目录中运行 `main.py`，各工程使用自己的配置、测试和输出目录。
+本目录包含五个 Python 工程。在各自的目录中运行 `main.py`，各工程使用自己的配置、测试和输出目录。Git 仓库位于上级 AiC 根目录，只跟踪代码和文档；运行日志、截图、模型权重和素材由根目录 `.gitignore` 排除，运行输出写入各工程的 `logs/`、`runs/`、`captures/`、`submissions/`、`output/` 等目录。历史运行日志和截图已清理，缺少历史样本的离线回放用例会自动跳过。
 
 | 工程 | 训练端命令 | 常用入口 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 
 ## 开发与检查
 
-建议使用 Python 3.12。厂仓物流使用随包的 `vendor/` 离线依赖，在其工程目录执行 `python -B main.py --mode 2+2 --check` 即可检查环境。其他工程按各自的 `requirements.txt` 安装依赖。
+建议使用 Python 3.12。厂仓物流使用随包的 `vendor/` 离线依赖，并在首次启动时于该工程目录展开 `.runtime/`（两者都不在 Git 中），在其工程目录执行 `python -B main.py --mode 2+2 --check` 即可检查环境。其他工程按各自的 `requirements.txt` 安装依赖。
 
 各任务有同名入口和模块，单元测试也应在对应工程内执行。算法库及功能区使用 `python -B -m unittest discover -s tests -t .`。感知与导航任务的部分回放另需本机样本，各任务 README 中列出了操作步骤。
 

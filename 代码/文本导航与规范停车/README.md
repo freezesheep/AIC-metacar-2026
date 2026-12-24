@@ -8,6 +8,8 @@
 
 **查看本机实采**　[第一轮回放](captures/20261217_212610_766951/index.html)　[第二轮回放](captures/20261217_213007_573986/index.html)　[文字识别验证](文字识别验证.md)　[采样与驻车记录](实采记录.md)
 
+历史 `captures/` 原图、`logs/` 运行日志与截图已清理，实采批次只保留 JSON/CSV 索引、报告和文档插图；依赖这些历史原图的回放用例已移除或自动跳过，文中指向旧 `runs/`、`logs/` 图片和 `captures/*/frames/` 的链接无法打开。
+
 ## 运行方式
 
 **平台联调**　[第四阶段验证报告](第四阶段导航与停车验证.md)　[12 月 20 日比赛避障复盘](比赛避障复盘.md)　第四轮 1000 分记录对应历史批次 `runs/20261217_233659_345926/`。
@@ -116,7 +118,7 @@ python main.py run
 - 已确认的银色护栏、红白路栏和交通锥在侧向经过、短暂漏检或进入盲区时继续参与规划。车辆沿用运动预测。静态目标超过 0.40 秒没有更新时显示为紫色“记”。灰色历史点只供回看。
 - 清除近处静态障碍要求同一相机连续至少 5 张有效新图能看到原位置且均未检出，跨度至少 0.75 秒。车辆行驶中由侧视或新视角复核时要求至少 1.6 秒。遮挡、黑屏、重复帧、缺帧和护栏仅露出一端不能证明路面畅通。22 m 规划范围内不会仅因超时清空静态占用。范围外失去观测超过 15 秒或距离超过 32 m 则移出当前地图。场景重开时清空所有记忆。
 - [侧视调度](control/side_rate.py)默认直行每 0.20 仿真秒采样，转向输入绝对值达到 0.10、航向变化达到 5°/s 或距障碍约 12 m 内时缩短至 0.10 秒。推理积压时优先保证前视，侧视延长到 0.35 秒，恢复前保留 0.60 秒缓冲。缺失的侧图不会阻塞前视。阈值见 [config.py](config.py)。
-- 在工程目录运行 `python -m unittest tests.test_fusion tests.test_fusion_replay tests.test_side_rate tests.test_side_evidence tests.test_guardrail_drive` 可离线验证。场景四的历史回放使用已记录的检测结果、定位和相机标定，原记录缺少左视原图。跨视角像素检测和闭环避障另用合成画面验证。
+- 在工程目录运行 `python -m unittest tests.test_fusion tests.test_fusion_replay tests.test_side_rate tests.test_side_evidence` 可离线验证。场景四的历史回放使用已记录的检测结果、定位和相机标定，原记录缺少左视原图。跨视角像素检测和闭环避障另用合成画面验证。
 
 #### 银色波形护栏
 
@@ -126,10 +128,10 @@ python main.py run
 
 复盘时在 `events.jsonl` 查找“确认银色护栏”和世界坐标端点 `endpoints_m`，在 `obstacles.jsonl` 按 `guardrail` 查看每次检测和融合情况。`obstacle_map.svg` 用“银栏”标注整段及误差范围。按融合编号 `id` 跟踪同一护栏，`views` 与 `source_ids` 对应各路视角和本地编号。
 
-以下离线测试不连接平台。闭环测试使用本机采样的住宅地图与标定，按模拟车辆位姿生成护栏画面，未保留采样时自动跳过。详见[银色护栏离线验证记录](银色护栏离线验证.md)。
+以下离线测试不连接平台。使用本机采样的住宅地图与标定、按模拟车辆位姿生成护栏画面的闭环用例依赖历史实采原图，已随原图清理移除；保留的像素检测、地图与规划测试可直接运行，详见[银色护栏离线验证记录](银色护栏离线验证.md)。
 
 ```powershell
-python -m unittest tests.test_guardrail_vision tests.test_guardrail_map tests.test_guardrail_planning tests.test_guardrail_drive
+python -m unittest tests.test_guardrail_vision tests.test_guardrail_map tests.test_guardrail_planning
 ```
 
 #### 自车引擎盖与门前制动
@@ -340,7 +342,7 @@ uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
 | `route.csv` | 两种编号假设的离散路径。按首列分组，依次是累计弧长、平台 X、Y、顺时针航向和左转为正的曲率。两组不能拼接 |
 | `index.html`、`map.svg` | 交互回放与独立俯视图。SVG 选取障碍物记录最完整的采样帧 |
 
-控制日志在工程的 `logs/` 下。采样和日志默认由本工程的 Git 忽略规则排除，需复测时请一并保留。图中长宽和角度按 SDK 字段绘制，X 向右、Y 向上，主车箭头按 `-ori_z` 转为数学航向。未观测区域、建筑入口、通行净空和车位占用情况需要另外确认。
+控制日志在工程的 `logs/` 下。采样和日志默认由本工程的 Git 忽略规则排除，需复测时请一并保留。历史 `captures/` 原图、`logs/` 运行日志和截图已清理，保留的 JSON/CSV 报告与索引仍可回看；`surveys/` 测绘资料、`examples/`、`models/` 和文档插图保留。图中长宽和角度按 SDK 字段绘制，X 向右、Y 向上，主车箭头按 `-ori_z` 转为数学航向。未观测区域、建筑入口、通行净空和车位占用情况需要另外确认。
 
 ## 实现与验证
 

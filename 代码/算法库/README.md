@@ -173,6 +173,6 @@ print(control.phase, control.throttle, control.brake, control.steering)
 | `main.py demo --speed 30` | 未通过，终点误差过大 | 34.40 s | 6.44 m | 4.91 m/s² |
 | `main.py demo`（默认 55 km/h） | 未通过，超时 | 200.00 s | 77.12 m | 4.90 m/s² |
 
-`main.py list` 列出了 27 个任务，`python -B -m unittest discover -s tests -t .` 共 410 项通过。另用数值样本和本机地图验证了平行泊车的 270 组起步和 8 组完整入位。坡道压力测试的部分模拟工况仍有后溜，需结合新日志复核。
+`main.py list` 列出了 27 个任务，`python -B -m unittest discover -s tests -t .` 共 450 项通过。另用数值样本和本机地图验证了平行泊车的 270 组起步和 8 组完整入位。坡道压力测试的部分模拟工况仍有后溜，需结合新日志复核。
 
 排查与验收步骤见[算法修改与验收指南](../文档/算法修改与验收指南.md)。历次起步、超车、泊车及场景交接的参数变化见[修改记录](docs/修改记录.md)。其中的历史文件名和行号用于辨认批次。已清理的日志无法直接打开。

@@ -212,14 +212,14 @@
 
 ```powershell
 python main.py detect
-python main.py detect --input "runs/20261218_165724_901259" --no-open
+python main.py detect --input "runs/本轮时间戳" --no-open
 ```
 
 默认使用 `runs` 内最近一次有采样的目录，自动打开识别页。`--input` 指定单轮目录，`--no-open` 关闭自动打开。输入只需 `static.json`、`samples/` 和 `frames/`。即使删除旧小地图也可重新识别。
 
-- 本轮识别页（`runs/20261218_165724_901259/detect.html`） 可逐车查看原图、文字局部、镜像、叠加所用的原始照片及投票。请保留同目录的 `frames/` 和 `detect.svg`。
-- 车辆小地图（`runs/20261218_165724_901259/detect.svg`） 显示实采轨迹与估计车心。问号表示候选。车心在边界 0.65 m 内、区域重叠或区域外时标为待确认。停车区归属不能排除车身越界和压线。
-- 识别数据（`runs/20261218_165724_901259/detect.json`） 的 `markers` 按车辆保存位置、区域、读数和来源。`sticker` 和 `candidate` 表示初读和候选，最终以 `report_id`、`id_reason` 和 `status` 为准。没有可靠观测时保留空值。原来的 `plan.json` 仍保留，运行 `python main.py replay --patrol` 后，回放页优先使用与采样摘要匹配的离线识别结果。
+- 本轮识别页（`runs/本轮时间戳/detect.html`） 可逐车查看原图、文字局部、镜像、叠加所用的原始照片及投票。请保留同目录的 `frames/` 和 `detect.svg`。
+- 车辆小地图（`runs/本轮时间戳/detect.svg`） 显示实采轨迹与估计车心。问号表示候选。车心在边界 0.65 m 内、区域重叠或区域外时标为待确认。停车区归属不能排除车身越界和压线。
+- 识别数据（`runs/本轮时间戳/detect.json`） 的 `markers` 按车辆保存位置、区域、读数和来源。`sticker` 和 `candidate` 表示初读和候选，最终以 `report_id`、`id_reason` 和 `status` 为准。没有可靠观测时保留空值。原来的 `plan.json` 仍保留，运行 `python main.py replay --patrol` 后，回放页优先使用与采样摘要匹配的离线识别结果。
 
 ### 本轮实采回归
 
@@ -300,6 +300,8 @@ python main.py detect --input "runs/20261218_165724_901259" --no-open
 | `controls.csv` | 采样窗口逐帧控制与回显，保留带方向车速 |
 | `map.svg` | 主车与可用区域的世界坐标俯视图，空白位置表示未知 |
 | `recording.json`、`summary.json` | 采集统计、P 挡回显时间、漂移、区域数、缺图和校验提示 |
+
+历史批次的 `frames/` 原图、`runs/` 截图和 `logs/` 运行日志已清理，只保留 JSON/HTML/SVG 复盘报告与索引；回放、重新识别和离线回归需要同批次原图，缺少原图的用例会自动跳过。运行时请保留本轮的 `frames/` 和报告。
 
 第一阶段不采集障碍物真值，不从图像推断违停。区域为空、只有整片区域、未收到部分图像等情况应结合原始数据判断，不能据此得出没有违停的结论。
 
